@@ -644,28 +644,66 @@ input[type="file"]::file-selector-button:hover{ background:#dfe4ff; }
 .map-consent{
   position:relative;
   height:var(--map-h,350px);
-  display:grid;
-  place-items:center;
-  text-align:center;
-  color:var(--brand);
-  background:
-    radial-gradient(circle at 30% 30%, rgba(19,32,111,.10), transparent 45%),
-    repeating-linear-gradient(0deg, rgba(19,32,111,.05) 0 1px, transparent 1px 44px),
-    repeating-linear-gradient(90deg, rgba(19,32,111,.05) 0 1px, transparent 1px 44px),
-    #eef1f8;
+  overflow:hidden;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  padding:16px;
+  background:#e8ecf3 url("../images/karte-vorschau.jpg") center/cover no-repeat;
 }
-.map-consent-inner{ display:flex; flex-direction:column; align-items:center; gap:10px; padding:20px; max-width:360px; }
-.map-consent-inner svg{ width:40px; height:40px; filter:drop-shadow(0 6px 10px rgba(19,32,111,.25)); }
-.map-consent-inner strong{ font-size:1rem; color:var(--ink); }
+.map-pin{
+  position:absolute; left:50%; top:50%;
+  width:46px; height:46px;
+  transform:translate(-50%,-92%);
+  color:#d92d20;
+  filter:drop-shadow(0 6px 8px rgba(0,0,0,.35));
+  animation:pinDrop .7s var(--ease) both;
+}
+.map-pin svg{ width:100%; height:100%; }
+.map-pin::after{
+  content:""; position:absolute; left:50%; bottom:-4px; width:14px; height:5px;
+  transform:translateX(-50%); border-radius:50%; background:rgba(0,0,0,.25);
+}
+@keyframes pinDrop{ from{ opacity:0; transform:translate(-50%,-160%); } to{ opacity:1; transform:translate(-50%,-92%); } }
+.map-consent-inner{
+  position:relative;
+  display:flex; flex-direction:column; align-items:center; gap:8px;
+  max-width:420px; width:100%;
+  padding:14px 16px;
+  text-align:center;
+  background:rgba(255,255,255,.94);
+  backdrop-filter:blur(6px);
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(15,23,42,.18);
+}
+.map-consent-inner strong{ font-size:.92rem; color:var(--ink); }
 .map-consent-btn{
   background:var(--brand); color:#fff; border:0; border-radius:999px;
-  padding:11px 22px; font-weight:800; cursor:pointer;
+  padding:10px 20px; font-weight:800; cursor:pointer;
   transition:background-color .2s ease, transform .2s ease;
 }
 .map-consent-btn:hover{ background:var(--brand-dark); transform:translateY(-1px); }
-.map-consent-inner small{ color:var(--muted); font-size:.78rem; line-height:1.4; }
+.map-consent-inner small{ color:var(--muted); font-size:.75rem; line-height:1.4; }
 .map-consent-inner small a{ color:var(--brand); }
+.map-attrib{
+  position:absolute; right:0; top:0;
+  padding:2px 6px; font-size:10px; color:#444;
+  background:rgba(255,255,255,.8); border-bottom-left-radius:6px;
+}
+.map-attrib a{ color:inherit; }
+@media (max-width:640px){
+  /* Kartenbild etwas größer und so verschoben, dass der Standort bei 33 % der Höhe liegt */
+  .map-consent{
+    background-size:auto 140%;
+    background-position:center calc(var(--map-h,350px) * -0.37);
+    padding:12px;
+  }
+  .map-pin{ top:33%; width:40px; height:40px; animation:none; }
+  .map-consent-inner{ padding:12px; gap:6px; }
+  .map-consent-inner strong{ font-size:.85rem; }
+}
 .map-consent iframe{ position:absolute; inset:0; width:100%; height:100%; border:0; }
+.map-consent.is-live{ padding:0; background:none; }
 
 /* ==========================================================================
    Elfsight-Widgets: Platzhalter, bis das Widget geladen ist
