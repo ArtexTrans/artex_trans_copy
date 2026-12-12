@@ -4,15 +4,32 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Kontakt – Artex-Trans Autoagentur</title>
+  <meta name="description" content="Kontakt zur Artex-Trans Autoagentur: Norderneystraße 7, 28217 Bremen. Telefon 0421 3965171, E-Mail info@artex-trans.de.">
+  <meta name="theme-color" content="#13206f">
+  <link rel="canonical" href="https://artex-trans.de/kontakt">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ARTEX-TRANS Autoagentur">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Kontakt – Artex-Trans Autoagentur">
+  <meta property="og:description" content="Kontakt zur Artex-Trans Autoagentur: Norderneystraße 7, 28217 Bremen. Telefon 0421 3965171, E-Mail info@artex-trans.de.">
+  <meta property="og:url" content="https://artex-trans.de/kontakt">
+  <meta property="og:image" content="https://artex-trans.de/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/logos/favicon-48.png">
+  <link rel="apple-touch-icon" href="assets/images/logos/apple-touch-icon.png">
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <!-- Schriften (lokal) -->
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Gemeinsame Styles (Kopfzeile, Fußzeile, Grundlayout) -->
+  <link rel="stylesheet" href="assets/css/site.css?v=6">
+  <link rel="preload" as="image" href="assets/images/logos/logo-badge.jpg">
 
   <style>
     :root{
-      --hdr-h:72px;          /* gleiche Headerhöhe wie Startseite */
       --brand:#13206f;
       --accent:#0a1770;
       --ink:#111827;
@@ -26,37 +43,17 @@
 
     *{box-sizing:border-box}
 
-    html{
-      scroll-padding-top:var(--hdr-h);
-    }
     body{
       margin:0;
       font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
       background:var(--bg);
       color:var(--ink);
-      padding-top:var(--hdr-h);   /* Platz für den fixen Header */
-    }
-
-    /* Header oben fixieren – Rest (Burger, Nav etc.) kommt aus header.js */
-    header.atx-header{
-      position:fixed !important;
-      top:0;
-      left:0;
-      right:0;
-      z-index:1000;
-    }
-
-    /* Burger auf Mobile erzwingen */
-    @media (max-width: 920px){
-      .hdr-burger{
-        display:inline-flex !important;
-      }
     }
 
     main{
       width:min(100%,var(--max));
       margin:auto;
-      padding:180px 16px 80px;  /* 120px top = etwas Luft unter dem Header */
+      padding:32px 16px 40px;
     }
 
     .contacts{
@@ -99,7 +96,7 @@
       margin:4px 0;
       font-size:14px;
     }
-    .contact-line i{color:var(--brand)}
+    .contact-line .ico{width:15px;height:15px;color:var(--brand);flex:0 0 auto}
     .contact-line a{
       text-decoration:none;
       color:var(--brand);
@@ -155,6 +152,7 @@
     }
 
     /* Routenplaner Button */
+    .route-btn .ico{width:18px;height:18px}
     .route-btn{
       display:inline-flex;
       align-items:center;
@@ -179,66 +177,59 @@
       .row{grid-template-columns:1fr!important}
       .person{width:100%}
     }
-
-    /* Chat-Button unten rechts */
-    .crisp-client .crisp-standalone,
-    .crisp-client .crisp-standalone .crisp-widget{
-      bottom:16px !important;
-      right:16px !important;
-    }
   </style>
 </head>
 <body class="page-kontakt">
 
   <!-- Header Mount -->
   <div id="header"></div>
+  <script src="js/header.js"></script>
 
   <main>
     <!-- Ansprechpartner -->
  <div class="contacts">
   <div class="person">
-    <img src="assets/images/Kontakt/thumbnail_aram.png" alt="Aram Tatoyan">
+    <img src="assets/images/Kontakt/thumbnail_aram.png" alt="Aram Tatoyan" width="160" height="164" loading="lazy">
     <h3>Aram Tatoyan</h3>
     <div class="role">Geschäftsführer</div>
 
     <div class="contact-line">
-      <i class="fa-solid fa-phone"></i>
+      <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>
       <a href="tel:04213965171">0421 / 3965171</a>
     </div>
 
     <div class="contact-line">
-      <i class="fa-solid fa-mobile-screen-button"></i>
+      <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5H7zm5 14.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>
       <a href="tel:015259649308">0152 / 59649308</a>
     </div>
 
     <div class="contact-line">
-      <i class="fa-solid fa-envelope"></i>
+      <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.6 7H4v.6l8 5.6 8-5.6V7h-.6L12 12.2z"/></svg>
       <a href="mailto:aram.tatoyan@artex-trans.de">aram.tatoyan@artex-trans.de</a>
     </div>
   </div>
 
   <div class="person">
-    <img src="assets/images/Kontakt/thumbnail_eduard.png" alt="Eduard Gutjahr">
+    <img src="assets/images/Kontakt/thumbnail_eduard.png" alt="Eduard Gutjahr" width="160" height="164" loading="lazy">
     <h3>Eduard Gutjahr</h3>
     <div class="role">Geschäftsführer</div>
 
     <div class="contact-line">
-      <i class="fa-solid fa-phone"></i>
+      <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg>
       <a href="tel:04213965171">0421 / 3965171</a>
     </div>
 
     <div class="contact-line">
-      <i class="fa-solid fa-mobile-screen-button"></i>
+      <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm0 3v13h10V5H7zm5 14.2a1 1 0 1 0 0 2 1 1 0 0 0 0-2z"/></svg>
       <a href="tel:01712759067">0171 / 2759067</a>
     </div>
 
     <div class="contact-line">
-      <i class="fa-solid fa-envelope"></i>
+      <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.6 7H4v.6l8 5.6 8-5.6V7h-.6L12 12.2z"/></svg>
       <a href="mailto:info@artex-trans.de">info@artex-trans.de</a>
     </div>
   </div>
 </div>
-
 
     <!-- Kontaktformular -->
     <!-- Kontaktformular (Netlify-ready + weiterhin per JS an API) -->
@@ -272,44 +263,54 @@
   <p id="kontakt-note" style="display:none;margin-top:8px;font-size:0.9rem;color:#6b7280"></p>
 </form>
 
-
     <!-- Karte -->
     <div class="map">
-      <iframe
-        src="https://www.google.com/maps?&q=Artex-Trans%20Autoagentur%2C%20Norderneystra%C3%9Fe%207%2C%2028217%20Bremen&output=embed"
-        width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="map-consent" style="--map-h:350px" data-src="https://www.google.com/maps?q=Artex-Trans%20Autoagentur%2C%20Norderneystra%C3%9Fe%207%2C%2028217%20Bremen&amp;output=embed" data-title="Karte – Artex-Trans Autoagentur">
+          <div class="map-consent-inner">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            <strong>Norderneystraße 7, 28217 Bremen</strong>
+            <button type="button" class="map-consent-btn">Karte anzeigen</button>
+            <small>Beim Laden der Karte werden Daten an Google übertragen. <a href="/datenschutz#maps">Mehr erfahren</a></small>
+          </div>
+        </div>
     </div>
 
     <!-- Routenplaner-Button -->
     <a class="route-btn" href="https://www.google.com/maps/dir/?api=1&destination=Artex-Trans+Autoagentur%2C+Norderneystra%C3%9Fe+7%2C+28217+Bremen" target="_blank" rel="noopener">
-      <i class="fa-solid fa-location-arrow"></i> Routenplaner
+      <svg class="ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 3 3 10.5l7 2.5 2.5 7L21 3z"/></svg> Routenplaner
     </a>
   </main>
 
   <!-- Footer Mount -->
   <div id="footer"></div>
+  <script src="js/footer.js" defer></script>
 
-  <!-- Icons -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js" defer></script>
-
-  <!-- Smart loader wie auf index.html -->
+  <!-- Kontaktformular ohne Seitenwechsel an Netlify senden -->
   <script>
-    (function () {
-      function loadScript(src, cb){
-        var s = document.createElement('script');
-        s.src = src;
-        s.defer = true;
-        s.onload = function(){ cb && cb(true); };
-        s.onerror = function(){ cb && cb(false); };
-        document.head.appendChild(s);
-      }
-
-      loadScript('js/header.js', function(ok){
-        if (!ok) loadScript('assets/js/header.js');
-      });
-      loadScript('js/footer.js', function(ok){
-        if (!ok) loadScript('assets/js/footer.js');
+    (function(){
+      var form = document.getElementById('kontakt-form');
+      var note = document.getElementById('kontakt-note');
+      if (!form || !window.fetch) return;
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var btn = form.querySelector('button[type="submit"]');
+        btn.disabled = true; btn.textContent = 'Wird gesendet…';
+        fetch('/', {
+          method: 'POST',
+          headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+          body: new URLSearchParams(new FormData(form)).toString()
+        }).then(function(res){
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          form.reset();
+          note.style.color = '#16a34a';
+          note.textContent = 'Danke! Ihre Nachricht wurde versendet. Wir melden uns zeitnah.';
+        }).catch(function(){
+          note.style.color = '#b91c1c';
+          note.textContent = 'Es ist ein Fehler aufgetreten. Bitte rufen Sie uns an: 0421 3965171.';
+        }).finally(function(){
+          note.style.display = 'block';
+          btn.disabled = false; btn.textContent = 'Senden';
+        });
       });
     })();
   </script>

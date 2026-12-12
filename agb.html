@@ -3,16 +3,33 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>AGB</title>
+  <title>AGB – Artex-Trans Autoagentur</title>
+  <meta name="description" content="Allgemeine Geschäftsbedingungen der ARTEX-TRANS Autoagentur, Bremen.">
+  <meta name="theme-color" content="#13206f">
+  <link rel="canonical" href="https://artex-trans.de/agb">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ARTEX-TRANS Autoagentur">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="AGB – Artex-Trans Autoagentur">
+  <meta property="og:description" content="Allgemeine Geschäftsbedingungen der ARTEX-TRANS Autoagentur, Bremen.">
+  <meta property="og:url" content="https://artex-trans.de/agb">
+  <meta property="og:image" content="https://artex-trans.de/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/logos/favicon-48.png">
+  <link rel="apple-touch-icon" href="assets/images/logos/apple-touch-icon.png">
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <!-- Schriften (lokal) -->
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Gemeinsame Styles (Kopfzeile, Fußzeile, Grundlayout) -->
+  <link rel="stylesheet" href="assets/css/site.css?v=6">
+  <link rel="preload" as="image" href="assets/images/logos/logo-badge.jpg">
 
   <style>
     :root{
-      --hdr-h:72px;
       --brand:#13206f;
       --ink:#111827;
       --bg:#f5f6fa;
@@ -25,38 +42,17 @@
 
     *{box-sizing:border-box;}
 
-    html{
-      scroll-padding-top:var(--hdr-h);
-    }
-
     body{
       margin:0;
       font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
       background:var(--bg);
       color:var(--ink);
-      padding-top:var(--hdr-h);
-    }
-
-    /* fester Header wie auf den anderen Seiten */
-    header.atx-header{
-      position:fixed !important;
-      top:0;
-      left:0;
-      right:0;
-      z-index:1000;
-    }
-
-    /* Burger auf Mobile erzwingen */
-    @media (max-width: 920px){
-      .hdr-burger{
-        display:inline-flex !important;
-      }
     }
 
     main{
       width:min(100%,var(--max));
       margin:auto;
-      padding:140px 16px 80px;
+      padding:32px 16px 40px;
     }
 
     .legal-card{
@@ -108,7 +104,7 @@
     }
 
     @media (max-width:700px){
-      main{padding:130px 12px 70px;}
+      main{padding:24px 12px 32px;}
       .legal-card{padding:22px 16px 26px;}
     }
   </style>
@@ -117,6 +113,7 @@
 
   <!-- Header Mount -->
   <div id="header"></div>
+  <script src="js/header.js"></script>
 
   <main>
     <article class="legal-card">
@@ -182,29 +179,7 @@
 
   <!-- Footer Mount -->
   <div id="footer"></div>
+  <script src="js/footer.js" defer></script>
 
-  <!-- Icons (für Header/Footer) -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/js/all.min.js" defer></script>
-
-  <!-- Header/Footer Loader wie auf den anderen Seiten -->
-  <script>
-    (function () {
-      function loadScript(src, cb){
-        var s = document.createElement('script');
-        s.src = src;
-        s.defer = true;
-        s.onload = function(){ cb && cb(true); };
-        s.onerror = function(){ cb && cb(false); };
-        document.head.appendChild(s);
-      }
-
-      loadScript('js/header.js', function(ok){
-        if (!ok) loadScript('assets/js/header.js');
-      });
-      loadScript('js/footer.js', function(ok){
-        if (!ok) loadScript('assets/js/footer.js');
-      });
-    })();
-  </script>
 </body>
 </html>

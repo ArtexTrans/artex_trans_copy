@@ -4,11 +4,29 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Inzahlungnahme – Artex-Trans Autoagentur</title>
+  <meta name="description" content="Inzahlungnahme bei Artex-Trans: Fahrzeugdaten und Fotos senden und Ihr aktuelles Auto beim Neukauf verrechnen lassen.">
+  <meta name="theme-color" content="#13206f">
+  <link rel="canonical" href="https://artex-trans.de/service_inzahlungnahme">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ARTEX-TRANS Autoagentur">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Inzahlungnahme – Artex-Trans Autoagentur">
+  <meta property="og:description" content="Inzahlungnahme bei Artex-Trans: Fahrzeugdaten und Fotos senden und Ihr aktuelles Auto beim Neukauf verrechnen lassen.">
+  <meta property="og:url" content="https://artex-trans.de/service_inzahlungnahme">
+  <meta property="og:image" content="https://artex-trans.de/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/logos/favicon-48.png">
+  <link rel="apple-touch-icon" href="assets/images/logos/apple-touch-icon.png">
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <!-- Schriften (lokal) -->
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Gemeinsame Styles (Kopfzeile, Fußzeile, Grundlayout) -->
+  <link rel="stylesheet" href="assets/css/site.css?v=6">
+  <link rel="preload" as="image" href="assets/images/logos/logo-badge.jpg">
 
   <style>
     :root{
@@ -21,22 +39,18 @@
       --shadow:0 10px 30px rgba(0,0,0,.08);
       --border:#e6e8f1;
       --max:1100px;
-      --hdr-h:72px;
     }
     *{box-sizing:border-box}
-    html{scroll-padding-top:var(--hdr-h)}
     body{
       margin:0;
       font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
       color:var(--ink);
       background:#fff;
-      padding-top:var(--hdr-h);
     }
-    header.atx-header{position:fixed !important; top:0; left:0; right:0; z-index:1000}
 
     main{
       background:var(--bg);
-      padding-top:160px;
+      padding-top:6px;
     }
     .wrap{
       max-width:var(--max);
@@ -118,6 +132,14 @@
     .upload-status ul{margin:8px 0 0 16px}
     .upload-status li{margin:4px 0}
 
+    .intro{ text-align:center; margin:0 auto 22px; max-width:820px; }
+    .intro-title{ font-family:"Bebas Neue",sans-serif; font-weight:400; letter-spacing:.05em; color:var(--brand); font-size:clamp(1.9rem,3.4vw,2.5rem); margin:0 0 8px; }
+    .intro-sub{ color:var(--muted); margin:0 auto 18px; max-width:62ch; line-height:1.6; }
+    .intro-steps{ list-style:none; padding:0; margin:0; display:flex; flex-wrap:wrap; justify-content:center; gap:10px; }
+    .intro-steps li{ display:flex; align-items:center; gap:10px; background:#fff; border:1px solid var(--border); border-radius:999px; padding:8px 16px 8px 8px; font-weight:700; font-size:.92rem; color:#0e1744; box-shadow:0 4px 14px rgba(15,23,42,.05); }
+    .intro-steps span{ display:grid; place-items:center; width:28px; height:28px; border-radius:999px; background:var(--brand); color:#fff; font-size:.85rem; }
+    .input:focus,.select:focus,.textarea:focus{ outline:none; border-color:#8f99d8; box-shadow:0 0 0 4px rgba(19,32,111,.1); }
+
     @media (max-width:980px){
       .form-grid{grid-template-columns:1fr}
     }
@@ -127,11 +149,23 @@
 
   <!-- Header Mount -->
   <div id="header"></div>
+  <script src="js/header.js"></script>
 
   <main>
     <div class="wrap">
 
       <!-- Hauptformular Inzahlungnahme (NETLIFY FORMS) -->
+      <!-- Einleitung -->
+      <section class="intro">
+        <h1 class="intro-title">Ihr Fahrzeug in Zahlung geben</h1>
+        <p class="intro-sub">Sie möchten Ihr aktuelles Auto beim Kauf eines neuen Fahrzeugs verrechnen? Schicken Sie uns die wichtigsten Daten – gerne mit Fotos – und wir melden uns mit einer Einschätzung.</p>
+        <ol class="intro-steps">
+          <li><span>1</span>Fahrzeugdaten &amp; Fotos senden</li>
+          <li><span>2</span>Unverbindliche Einschätzung erhalten</li>
+          <li><span>3</span>Beim Neukauf verrechnen</li>
+        </ol>
+      </section>
+
       <section class="card">
         <div class="card-body">
 
@@ -140,7 +174,7 @@
                 method="POST"
                 data-netlify="true"
                 netlify-honeypot="bot-field"
-                action="/danke/">
+                action="/danke">
 
             <input type="hidden" name="form-name" value="inzahlungnahme">
 
@@ -203,7 +237,7 @@
               <input type="checkbox" required>
               <span>
                 Meine Kontaktdaten werden zwecks Bearbeitung der Anfrage gespeichert.
-                Ich habe die Datenschutzerklärung gelesen und stimme zu.
+                Ich habe die <a href="/datenschutz" target="_blank" style="color:var(--brand);font-weight:700">Datenschutzerklärung</a> gelesen und stimme zu.
               </span>
             </label>
 
@@ -217,20 +251,7 @@
   </main>
 
   <div id="footer"></div>
-
-  <script>
-    (function () {
-      function loadScript(src, cb){
-        var s=document.createElement('script');
-        s.src=src; s.defer=true;
-        s.onload=function(){ cb && cb(true); };
-        s.onerror=function(){ cb && cb(false); };
-        document.head.appendChild(s);
-      }
-      loadScript('js/header.js', function(ok){ if(!ok){ loadScript('assets/js/header.js'); } });
-      loadScript('js/footer.js', function(ok){ if(!ok){ loadScript('assets/js/footer.js'); } });
-    })();
-  </script>
+  <script src="js/footer.js" defer></script>
 
   <script>
     (function () {

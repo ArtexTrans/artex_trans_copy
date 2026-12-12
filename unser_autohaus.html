@@ -4,11 +4,31 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Unser Autohaus – Artex-Trans Autoagentur</title>
+  <meta name="description" content="Lernen Sie Artex-Trans kennen: unser Standort in der Norderneystraße 7 in Bremen – seit über 10 Jahren mobile.de-Partner.">
+  <meta name="theme-color" content="#13206f">
+  <link rel="canonical" href="https://artex-trans.de/unser_autohaus">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ARTEX-TRANS Autoagentur">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Unser Autohaus – Artex-Trans Autoagentur">
+  <meta property="og:description" content="Lernen Sie Artex-Trans kennen: unser Standort in der Norderneystraße 7 in Bremen – seit über 10 Jahren mobile.de-Partner.">
+  <meta property="og:url" content="https://artex-trans.de/unser_autohaus">
+  <meta property="og:image" content="https://artex-trans.de/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/logos/favicon-48.png">
+  <link rel="apple-touch-icon" href="assets/images/logos/apple-touch-icon.png">
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <!-- Schriften (lokal) -->
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Gemeinsame Styles (Kopfzeile, Fußzeile, Grundlayout) -->
+  <link rel="stylesheet" href="assets/css/site.css?v=6">
+  <link rel="preload" as="image" href="assets/images/logos/logo-badge.jpg">
+  <link rel="preconnect" href="https://elfsightcdn.com">
+  <link rel="preconnect" href="https://core.service.elfsight.com" crossorigin>
 
   <style>
     :root{
@@ -22,7 +42,6 @@
       --radius:14px;
       --max:1100px;
       --gap:16px;
-      --hdr-h:72px; /* dynamically adjusted */
     }
 
     *{box-sizing:border-box}
@@ -31,39 +50,10 @@
       font-family:Inter,system-ui,Segoe UI,Roboto,Arial,sans-serif;
       color:var(--text);
       background:#f3f4f6;
-      padding-top:var(--hdr-h); /* space for fixed header */
     }
 
-    img{max-width:100%;display:block;border-radius:12px}
+    main img{max-width:100%;display:block;border-radius:12px}
     a{text-decoration:none;color:inherit}
-
-    /* Header fixed at top */
-    header.atx-header{
-      position:fixed !important;
-      top:0; left:0; right:0;
-      z-index:1000;
-      border-bottom:0;
-    }
-
-    html{ scroll-padding-top: var(--hdr-h); }
-
-    /* Title band */
-    .titleband{
-      background:var(--brand);
-      color:#fff;
-      text-align:center;
-      padding:22px 12px 28px;
-      border-bottom:0;   /* removed thin white line */
-      margin-top:0;
-    }
-    .titleband h1{
-      margin:0;
-      font-family:"Bebas Neue",system-ui,sans-serif;
-      letter-spacing:.08em;
-      font-size:42px;
-      line-height:1;
-      text-transform:uppercase;
-    }
 
     /* Layout */
     .container{
@@ -112,7 +102,7 @@
 
     .slides{
       display:flex;
-      transition:transform .5s ease;
+      transition:transform .6s cubic-bezier(.22,.61,.36,1);
       will-change:transform;
     }
 
@@ -208,7 +198,6 @@
         height:auto;                 /* let it size naturally */
         max-height:520px;
       }
-      .titleband h1{ font-size:36px; }
     }
   </style>
 </head>
@@ -216,21 +205,19 @@
 
   <!-- Header mount -->
   <div id="header"></div>
+  <script src="js/header.js"></script>
 
- 
   <main class="container">
     <div class="grid">
       <section class="card">
         <h2>10 Jahre mobile.de-Partner</h2>
-        <!-- FIXED PATH -->
-        <img class="certificate" src="assets/images/Unser_Autohaus/Urkunde.jpg" alt="Urkunde mobile.de – 10 Jahre Partner">
+        <img class="certificate" src="assets/images/Unser_Autohaus/Urkunde.jpg" alt="Urkunde mobile.de – 10 Jahre Partner" width="719" height="891">
       </section>
 
       <section class="card">
         <h2>Unser Standort</h2>
         <div class="slider" id="standort">
           <div class="slides">
-            <!-- FIXED PATHS + bmw.jpeg extension -->
             <img src="assets/images/Unser_Autohaus/banner.jpg"        alt="Standort 1">
             <img src="assets/images/Unser_Autohaus/bmw.jpeg"          alt="Standort 2">
             <img src="assets/images/Unser_Autohaus/buroschild.jpg"    alt="Standort 3">
@@ -253,16 +240,15 @@
         <h2>Instagram</h2>
         <a class="btn" href="https://www.instagram.com/artextrans/" target="_blank" rel="noopener">@artextrans folgen</a>
       </div>
+      <div class="widget-slot">
+        <div class="elfsight-app-3c557fbc-457c-45ba-980c-af4966166c90" data-elfsight-app-lazy></div>
+      </div>
       <script src="https://elfsightcdn.com/platform.js" async></script>
-      <div class="elfsight-app-3c557fbc-457c-45ba-980c-af4966166c90" data-elfsight-app-lazy></div>
     </section>
   </main>
 
   <!-- Footer mount -->
   <div id="footer"></div>
-
-  <!-- Header/Footer scripts -->
-  <script src="js/header.js" defer></script>
   <script src="js/footer.js" defer></script>
 
   <!-- Standort-Slider -->
@@ -291,30 +277,29 @@
       }
       function go(idx){ i=idx; update(); }
       function step(n){ i=(i+n+slides.length)%slides.length; update(); }
-      function play(){ stop(); timer=setInterval(()=>step(1), 4000); }
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function play(){ stop(); if(!reduce) timer=setInterval(()=>step(1), 4500); }
       function stop(){ clearInterval(timer); }
 
-      next.onclick=()=>step(1);
-      prev.onclick=()=>step(-1);
+      next.onclick=()=>{ step(1); play(); };
+      prev.onclick=()=>{ step(-1); play(); };
       root.addEventListener('mouseenter',stop);
       root.addEventListener('mouseleave',play);
+      document.addEventListener('visibilitychange',()=> document.hidden ? stop() : play());
+
+      // Wischen auf dem Handy
+      let x0=null;
+      root.addEventListener('touchstart',e=>{ x0=e.touches[0].clientX; stop(); },{passive:true});
+      root.addEventListener('touchend',e=>{
+        if(x0===null) return;
+        const dx=e.changedTouches[0].clientX-x0;
+        if(Math.abs(dx)>40) step(dx<0?1:-1);
+        x0=null; play();
+      },{passive:true});
+
       update(); play();
     })();
   </script>
 
-  <!-- Fix header height padding -->
-  <script>
-    (function syncHeaderOffset(){
-      function apply(){
-        const hdr = document.querySelector('header.atx-header');
-        if (!hdr) return;
-        const h = Math.round(hdr.getBoundingClientRect().height);
-        document.documentElement.style.setProperty('--hdr-h', h + 'px');
-        document.body.style.paddingTop = h + 'px';
-      }
-      window.addEventListener('load', apply);
-      window.addEventListener('resize', apply);
-    })();
-  </script>
 </body>
 </html>

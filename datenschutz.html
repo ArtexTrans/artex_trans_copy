@@ -3,16 +3,33 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Datenschutzerklärung</title>
+  <title>Datenschutz – Artex-Trans Autoagentur</title>
+  <meta name="description" content="Datenschutzerklärung der ARTEX-TRANS Autoagentur, Bremen.">
+  <meta name="theme-color" content="#13206f">
+  <link rel="canonical" href="https://artex-trans.de/datenschutz">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ARTEX-TRANS Autoagentur">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Datenschutz – Artex-Trans Autoagentur">
+  <meta property="og:description" content="Datenschutzerklärung der ARTEX-TRANS Autoagentur, Bremen.">
+  <meta property="og:url" content="https://artex-trans.de/datenschutz">
+  <meta property="og:image" content="https://artex-trans.de/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/logos/favicon-48.png">
+  <link rel="apple-touch-icon" href="assets/images/logos/apple-touch-icon.png">
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <!-- Schriften (lokal) -->
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Gemeinsame Styles (Kopfzeile, Fußzeile, Grundlayout) -->
+  <link rel="stylesheet" href="assets/css/site.css?v=6">
+  <link rel="preload" as="image" href="assets/images/logos/logo-badge.jpg">
 
   <style>
     :root{
-      --hdr-h:72px;
       --brand:#13206f;
       --ink:#111827;
       --muted:#4b5563;
@@ -26,39 +43,19 @@
 
     *{box-sizing:border-box}
 
-    html{
-      scroll-padding-top:var(--hdr-h);
-    }
     body{
       margin:0;
       font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
       background:var(--bg);
       color:var(--ink);
-      padding-top:var(--hdr-h);
       line-height:1.6;
       font-size:15px;
-    }
-
-    /* fixer Header aus header.js */
-    header.atx-header{
-      position:fixed !important;
-      top:0;
-      left:0;
-      right:0;
-      z-index:1000;
-    }
-
-    /* Burger auch auf Mobile anzeigen */
-    @media (max-width:920px){
-      .hdr-burger{
-        display:inline-flex !important;
-      }
     }
 
     main.legal-main{
       width:min(100%,var(--max));
       margin:auto;
-      padding:200px 16px 80px;
+      padding:32px 16px 40px;
     }
 
     .legal-card{
@@ -100,135 +97,170 @@
     .legal-card ol{
       margin:4px 0 12px 22px;
       padding:0;
+      color:var(--muted);
     }
+    .legal-card li{ margin:3px 0; }
+    .legal-card a{ color:var(--brand); font-weight:600; }
+    .legal-card h2{ scroll-margin-top:90px; }
+    .ds-stand{ text-align:center; font-size:13px; margin:0 0 22px !important; }
+    .ds-toc{
+      background:#f7f8fc;
+      border:1px solid var(--border);
+      border-radius:14px;
+      padding:16px 20px;
+      margin:0 0 10px;
+    }
+    .ds-toc strong{ color:var(--brand); }
+    .ds-toc ol{ columns:2; column-gap:32px; margin:8px 0 0 20px; }
+    .ds-toc li{ margin:0 0 5px; break-inside:avoid; }
+    .ds-toc a{ font-weight:500; text-decoration:none; }
+    .ds-toc a:hover{ text-decoration:underline; }
+    @media (max-width:700px){ .ds-toc ol{ columns:1; } .legal-card{ padding:22px 16px 26px; } }
   </style>
 </head>
 <body>
 
   <!-- Header Mount -->
   <div id="header"></div>
+  <script src="js/header.js"></script>
 
   <main class="legal-main">
     <article class="legal-card">
-
- <main>
-    <article class="ds-card">
       <h1>Datenschutzerklärung</h1>
+      <p class="ds-stand">Stand: Dezember 2026</p>
 
-      <h2>Name und Anschrift des für die Verarbeitung Verantwortlichen</h2>
-      <p>Als betroffene Person können Sie bei allen Fragen und Anregungen zum Datenschutz direkt unseren für die Verarbeitung Verantwortlichen kontaktieren.</p>
-      <p>Verantwortlicher im Sinne der DS-GVO, sonstiger in den Mitgliedstaaten der Europäischen Union geltenden Datenschutzgesetze und anderer Bestimmungen mit datenschutzrechtlichem Inhalt ist:</p>
+      <nav class="ds-toc" aria-label="Inhalt">
+        <strong>Inhalt</strong>
+        <ol>
+          <li><a href="#verantwortlicher">Verantwortlicher</a></li>
+          <li><a href="#ueberblick">Überblick und Rechtsgrundlagen</a></li>
+          <li><a href="#hosting">Hosting und Server-Logfiles</a></li>
+          <li><a href="#kontakt">Kontaktaufnahme</a></li>
+          <li><a href="#formulare">Kontakt-, Rückruf- und Inzahlungnahme-Formular</a></li>
+          <li><a href="#uploads">Datei-Uploads (Cloudinary)</a></li>
+          <li><a href="#maps">Google Maps</a></li>
+          <li><a href="#elfsight">Instagram-Feed und Bewertungen (Elfsight)</a></li>
+          <li><a href="#links">Links zu Instagram, WhatsApp und mobile.de</a></li>
+          <li><a href="#schriften">Schriftarten</a></li>
+          <li><a href="#cookies">Cookies</a></li>
+          <li><a href="#drittland">Übermittlung in Drittländer</a></li>
+          <li><a href="#speicherdauer">Speicherdauer</a></li>
+          <li><a href="#rechte">Ihre Rechte</a></li>
+          <li><a href="#sonstiges">Sonstiges</a></li>
+        </ol>
+      </nav>
 
-      <p><strong>Artex Trans GbR</strong><br>
-      Norderneystraße 7<br>
-      28217 Bremen<br>
-      Deutschland</p>
+      <h2 id="verantwortlicher">1. Verantwortlicher</h2>
+      <p>Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der Datenschutz-Grundverordnung (DSGVO) ist:</p>
+      <p><strong>ARTEX-TRANS Autoagentur – A. Tatoyan &amp; E. Gutjahr GbR</strong><br>
+        vertreten durch die Geschäftsführer Aram Tatoyan und Eduard Gutjahr<br>
+        Norderneystraße 7<br>
+        28217 Bremen<br>
+        Deutschland</p>
+      <p>Telefon: <a href="tel:+494213965171">+49 (0) 421 3965171</a><br>
+        E-Mail: <a href="mailto:info@artex-trans.de">info@artex-trans.de</a></p>
+      <p>Bei allen Fragen zum Datenschutz und zur Ausübung Ihrer Rechte können Sie sich jederzeit an diese Kontaktdaten wenden.</p>
 
-      <p><strong>Kontakt:</strong><br>
-      E-Mail: info (at) artex-trans.de</p>
-
-      <h2>Zweck der Verarbeitung Ihrer personenbezogenen Daten</h2>
-      <p>Wir möchten durch die Verarbeitung Ihrer personenbezogenen Daten gewährleisten, dass Ihnen ein nutzerfreundlicher, sicherer und effizienter Service zur Verfügung steht, der auf Ihre individuellen Wünsche und Bedürfnisse zugeschnitten ist. Wir verarbeiten Ihre personenbezogenen Daten insbesondere, wenn es für die Funktion unserer Webseite und unserer Leistungen unabdingbar ist. Zudem bieten wir Ihnen auf unserer Webseite verschiedene Leistungen an, die nicht nur einen rein informatorischen Nutzen haben. Wenn Sie diese Leistungen nutzen möchten, müssen Sie weitere zusätzliche personenbezogene Daten angeben. Diese Daten nutzen wir unter Beachtung der nachfolgenden Datenverarbeitungsgrundsätze, um die von Ihnen gewählte Leistung zu erbringen.</p>
-      <p>Wir verarbeiten Ihre personenbezogenen Daten mit Ihrer vorherigen Zustimmung. Auf eine vorherige Einholung Ihrer Zustimmung verzichten wir nur dann, wenn wir Ihre Zustimmung aus tatsächlichen Gründen nicht zuvor einholen können und die Verarbeitung Ihrer Daten durch gesetzliche Vorschriften ausdrücklich erlaubt ist.</p>
-
-      <h2>Rechtsgrundlage für die Verarbeitung Ihrer personenbezogenen Daten</h2>
-      <p>Die Rechtsgrundlagen für die Verarbeitung Ihrer personenbezogenen Daten ergeben sich aus der europäischen Datenschutzgrundverordnung (DS-GVO), dem Bundesdatenschutzgesetz neu (BDSG-neu) sowie allen weiteren maßgeblichen Gesetzen.</p>
-      <p><strong>Die Rechtsgrundlagen der DS-GVO:</strong></p>
+      <h2 id="ueberblick">2. Überblick und Rechtsgrundlagen</h2>
+      <p>Wir verarbeiten personenbezogene Daten nur, soweit dies zur Bereitstellung einer funktionsfähigen Website, zur Beantwortung Ihrer Anfragen oder zur Anbahnung und Durchführung von Verträgen erforderlich ist. Wir setzen keine Analyse- oder Tracking-Werkzeuge (z.&nbsp;B. Google Analytics) und keine Werbe-Cookies ein.</p>
+      <p>Die Verarbeitung stützt sich auf folgende Rechtsgrundlagen:</p>
       <ul>
-        <li>Art. 6 I lit. a DS-GVO – Verarbeitung von personenbezogenen Daten nach Einholung einer Einwilligung der betroffenen Person der sie betreffenden personenbezogenen Daten für einen oder mehrere bestimmte Zwecke</li>
-        <li>Art. 6 I lit. b DS-GVO – Verarbeitung von personenbezogenen Daten ist erforderlich zur Erfüllung eines Vertrages oder zur Durchführung vorvertraglicher Maßnahmen, dessen Vertragspartei die betroffene Person ist, die auf Anfrage der betroffenen Person erfolgen</li>
-        <li>Art. 6 I lit. c DS-GVO – Verarbeitung von personenbezogenen Daten zur Erfüllung einer rechtlichen Verpflichtung, der wir unterliegen</li>
-        <li>Art. 6 I lit. d DS-GVO – Verarbeitung von personenbezogenen Daten zum Schutz von lebenswichtigen Interessen der betroffenen Person oder einer anderen natürlichen Person</li>
-        <li>Art. 6 I lit. e DS-GVO – Verarbeitung von personenbezogenen Daten für die Wahrnehmung einer Aufgabe, die im öffentlichen Interesse liegt oder in Ausübung öffentlicher Gewalt erfolgt, die dem Verantwortlichen übertragen wurde</li>
-        <li>Art. 6 I lit. f DS-GVO – Verarbeitung von personenbezogenen Daten zur Wahrung eines unseres berechtigten Interesses oder eines Dritten, sofern nicht die Interessen oder Grundrechte und Grundfreiheiten der betroffenen Person, die den Schutz personenbezogener Daten erfordern, überwiegen, insbesondere dann, wenn es sich bei der betroffenen Person um ein Kind handelt.</li>
+        <li><strong>Art. 6 Abs. 1 lit. a DSGVO</strong> – Ihre Einwilligung,</li>
+        <li><strong>Art. 6 Abs. 1 lit. b DSGVO</strong> – Erfüllung eines Vertrags oder vorvertragliche Maßnahmen (z.&nbsp;B. Anfragen zu Fahrzeugen oder zur Inzahlungnahme),</li>
+        <li><strong>Art. 6 Abs. 1 lit. c DSGVO</strong> – Erfüllung rechtlicher Pflichten (z.&nbsp;B. handels- und steuerrechtliche Aufbewahrungspflichten),</li>
+        <li><strong>Art. 6 Abs. 1 lit. f DSGVO</strong> – berechtigte Interessen, etwa am sicheren und stabilen Betrieb der Website und an einer ansprechenden Darstellung unseres Angebots.</li>
+      </ul>
+      <p>Soweit beim Aufruf von Inhalten Informationen auf Ihrem Endgerät gespeichert oder ausgelesen werden, erfolgt dies auf Grundlage von § 25 Abs. 2 des Telekommunikation-Digitale-Dienste-Datenschutz-Gesetzes (TDDDG), wenn dies für den von Ihnen ausdrücklich gewünschten Dienst unbedingt erforderlich ist, im Übrigen nur mit Ihrer Einwilligung nach § 25 Abs. 1 TDDDG.</p>
+
+      <h2 id="hosting">3. Hosting und Server-Logfiles</h2>
+      <p>Diese Website wird bei <strong>Netlify, Inc.</strong> (San Francisco, USA) gehostet. Beim Aufruf der Website werden durch den Hoster automatisch Informationen erfasst, die Ihr Browser übermittelt (Server-Logfiles):</p>
+      <ul>
+        <li>IP-Adresse des anfragenden Geräts,</li>
+        <li>Datum und Uhrzeit des Zugriffs,</li>
+        <li>aufgerufene Seite bzw. Datei,</li>
+        <li>Referrer-URL (zuvor besuchte Seite),</li>
+        <li>verwendeter Browser und Betriebssystem.</li>
+      </ul>
+      <p>Diese Daten werden ausschließlich benötigt, um die Website auszuliefern, ihre Sicherheit zu gewährleisten und technische Fehler zu erkennen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in einer zuverlässigen und sicheren Bereitstellung der Website. Netlify verarbeitet die Daten als Auftragsverarbeiter in unserem Auftrag (Art. 28 DSGVO). Weitere Informationen: <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">netlify.com/privacy</a>.</p>
+      <p>Die Website wird über eine verschlüsselte Verbindung (SSL/TLS, erkennbar an „https://“) ausgeliefert, damit übertragene Daten nicht von Dritten mitgelesen werden können.</p>
+
+      <h2 id="kontakt">4. Kontaktaufnahme per Telefon, E-Mail oder WhatsApp</h2>
+      <p>Wenn Sie uns per Telefon, E-Mail oder WhatsApp kontaktieren, verarbeiten wir Ihre Angaben (z.&nbsp;B. Name, Telefonnummer, E-Mail-Adresse und den Inhalt Ihrer Nachricht), um Ihre Anfrage zu bearbeiten. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre Anfrage mit einem Vertrag oder dessen Anbahnung zusammenhängt, im Übrigen Art. 6 Abs. 1 lit. f DSGVO (Interesse an der effektiven Bearbeitung von Anfragen).</p>
+      <p>Bei einer Kontaktaufnahme über WhatsApp verarbeitet zusätzlich der Anbieter WhatsApp Ireland Limited (Dublin, Irland) Daten nach eigenen Bestimmungen; dabei kann eine Übermittlung an die Muttergesellschaft Meta Platforms, Inc. in den USA stattfinden. Bitte nutzen Sie für vertrauliche Informationen einen anderen Kontaktweg, z.&nbsp;B. Telefon oder E-Mail.</p>
+
+      <h2 id="formulare">5. Kontakt-, Rückruf- und Inzahlungnahme-Formular</h2>
+      <p>Auf unserer Website können Sie uns über ein Kontaktformular, ein Rückruf-Formular und ein Formular zur Inzahlungnahme Ihres Fahrzeugs erreichen. Dabei verarbeiten wir die von Ihnen eingegebenen Daten, je nach Formular insbesondere:</p>
+      <ul>
+        <li>Vor- und Nachname, Telefonnummer, E-Mail-Adresse,</li>
+        <li>Ihre Nachricht,</li>
+        <li>beim Inzahlungnahme-Formular zusätzlich Fahrzeugdaten (Marke, Modell, Baujahr, Kilometerstand, Ausstattung, Wunschpreis) sowie ggf. hochgeladene Fotos und Dokumente.</li>
+      </ul>
+      <p>Die Daten werden ausschließlich zur Bearbeitung Ihrer Anfrage und zur Kontaktaufnahme mit Ihnen verwendet. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (vorvertragliche Maßnahmen); soweit Sie im Formular eine Einwilligung erteilen, zusätzlich Art. 6 Abs. 1 lit. a DSGVO. Die Einwilligung können Sie jederzeit mit Wirkung für die Zukunft widerrufen.</p>
+      <p>Die Formulardaten werden über den Dienst <strong>Netlify Forms</strong> unseres Hosters Netlify, Inc. (siehe Ziffer 3) übermittelt und gespeichert und uns zur Verfügung gestellt. Ein Feld zur Spam-Abwehr („Honeypot“) ist für Menschen unsichtbar und wird nicht ausgewertet.</p>
+
+      <h2 id="uploads">6. Datei-Uploads im Inzahlungnahme-Formular (Cloudinary)</h2>
+      <p>Fotos und PDF-Dokumente, die Sie im Inzahlungnahme-Formular auswählen, werden beim Absenden direkt aus Ihrem Browser an den Dienst <strong>Cloudinary</strong> (Cloudinary Ltd., USA) übertragen und dort gespeichert. Wir erhalten anschließend über das Formular die Links zu Ihren Dateien. Dabei werden auch Ihre IP-Adresse und technische Informationen über Ihr Gerät an Cloudinary übermittelt.</p>
+      <p>Der Upload erfolgt nur, wenn Sie selbst Dateien auswählen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Bewertung Ihres Fahrzeugs als vorvertragliche Maßnahme) sowie Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Wir löschen die Dateien, sobald sie für die Bearbeitung Ihrer Anfrage nicht mehr benötigt werden. Weitere Informationen: <a href="https://cloudinary.com/privacy" target="_blank" rel="noopener">cloudinary.com/privacy</a>.</p>
+
+      <h2 id="maps">7. Google Maps</h2>
+      <p>Auf der Startseite und der Kontaktseite binden wir Karten des Dienstes <strong>Google Maps</strong> ein, damit Sie unseren Standort leicht finden. Anbieter ist die Google Ireland Limited, Gordon House, Barrow Street, Dublin 4, Irland („Google“).</p>
+      <p>Die Karte wird <strong>erst geladen, wenn Sie auf „Karte anzeigen“ klicken</strong>. Vorher werden keine Daten an Google übertragen. Nach dem Klick wird eine Verbindung zu Servern von Google hergestellt. Dabei werden insbesondere Ihre IP-Adresse, Informationen zum Browser und die aufgerufene Seite an Google übermittelt; Google kann außerdem Cookies setzen. Eine Übermittlung in die USA ist möglich (siehe Ziffer 12). Wir haben keinen Einfluss auf die weitere Verarbeitung durch Google.</p>
+      <p>Rechtsgrundlage ist Ihre Einwilligung, die Sie durch den Klick auf „Karte anzeigen“ erteilen (Art. 6 Abs. 1 lit. a DSGVO, § 25 Abs. 1 TDDDG). Die Einwilligung gilt nur für den jeweiligen Seitenaufruf; beim nächsten Besuch wird die Karte erst nach erneutem Klick geladen. Weitere Informationen: <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>.</p>
+
+      <h2 id="elfsight">8. Instagram-Feed und Kundenbewertungen (Elfsight)</h2>
+      <p>Auf den Seiten „Fahrzeugbestand“ und „Unser Autohaus“ sowie auf der Startseite zeigen wir Beiträge aus unserem Instagram-Profil sowie Kundenbewertungen an. Dafür nutzen wir Widgets des Dienstes <strong>Elfsight</strong> (elfsight.com). Beim Aufruf dieser Seiten lädt Ihr Browser die Widgets sowie die angezeigten Bilder und Inhalte von Servern von Elfsight bzw. der jeweiligen Plattform (z.&nbsp;B. Instagram). Dabei werden insbesondere Ihre IP-Adresse, Informationen zum Browser und die aufgerufene Seite an diese Anbieter übermittelt. Eine Verarbeitung außerhalb der EU ist dabei möglich (siehe Ziffer 12).</p>
+      <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt in einer aktuellen und ansprechenden Darstellung unseres Fahrzeugangebots. Weitere Informationen: <a href="https://elfsight.com/privacy-policy/" target="_blank" rel="noopener">elfsight.com/privacy-policy</a>.</p>
+
+      <h2 id="links">9. Links zu Instagram, WhatsApp und mobile.de</h2>
+      <p>Unsere Website enthält einfache Links zu unserem Instagram-Profil, zu WhatsApp und zu unserem Händlerprofil auf mobile.de. Es handelt sich nicht um eingebettete Plugins: Daten werden erst dann an den jeweiligen Anbieter übertragen, wenn Sie einen Link anklicken und dessen Website oder App aufrufen. Für die dortige Verarbeitung ist der jeweilige Anbieter verantwortlich:</p>
+      <ul>
+        <li>Instagram: Meta Platforms Ireland Limited, Dublin, Irland – <a href="https://privacycenter.instagram.com/policy" target="_blank" rel="noopener">Datenschutzrichtlinie</a></li>
+        <li>WhatsApp: WhatsApp Ireland Limited, Dublin, Irland – <a href="https://www.whatsapp.com/legal/privacy-policy-eea" target="_blank" rel="noopener">Datenschutzrichtlinie</a></li>
+        <li>mobile.de: mobile.de GmbH, Kleinmachnow, Deutschland – <a href="https://www.mobile.de/service/privacyPolicy" target="_blank" rel="noopener">Datenschutzerklärung</a></li>
       </ul>
 
-      <h2>Minderjährigenschutz</h2>
-      <p>Alle Personen unter 16 Jahren dürfen ohne das Einverständnis ihrer Eltern oder Erziehungsberechtigten keine personenbezogenen Daten an uns übermitteln. Wir erheben keine personenbezogenen Daten von Kindern und Jugendlichen und geben solche Daten auch nicht an Dritte weiter.</p>
+      <h2 id="schriften">10. Schriftarten</h2>
+      <p>Die auf dieser Website verwendeten Schriftarten werden lokal von unserem eigenen Server (Hoster Netlify) geladen. Eine Verbindung zu Servern von Google oder anderen Schriftanbietern findet dabei nicht statt.</p>
 
-      <h2>Kategorien von Empfängern der personenbezogenen Daten</h2>
-      <h3>5.1 Weitergabe von personenbezogenen Daten an externe Dienstleister</h3>
-      <p>Wir können Ihre personenbezogenen Daten zur Verarbeitung auch an externe Dienstleister übermitteln:</p>
+      <h2 id="cookies">11. Cookies</h2>
+      <p>Wir selbst setzen auf dieser Website keine Cookies und verwenden keine Tracking-Technologien. Eingebundene Inhalte von Drittanbietern (Google Maps nach Ihrem Klick, Elfsight-Widgets) können jedoch eigene Cookies oder ähnliche Technologien verwenden (siehe Ziffern 7 und 8). Sie können das Speichern von Cookies in den Einstellungen Ihres Browsers einschränken oder verhindern und bereits gespeicherte Cookies jederzeit löschen.</p>
+
+      <h2 id="drittland">12. Übermittlung in Drittländer</h2>
+      <p>Einige der genannten Dienstleister haben ihren Sitz in den USA oder verarbeiten Daten dort (Netlify, Cloudinary, Google, Elfsight, Meta). Für die USA hat die EU-Kommission mit dem <strong>EU-US Data Privacy Framework</strong> einen Angemessenheitsbeschluss erlassen. Soweit ein Anbieter danach zertifiziert ist, erfolgt die Übermittlung auf dieser Grundlage (Art. 45 DSGVO). Andernfalls stützen wir die Übermittlung auf die Standardvertragsklauseln der EU-Kommission (Art. 46 Abs. 2 lit. c DSGVO).</p>
+
+      <h2 id="speicherdauer">13. Speicherdauer</h2>
+      <p>Wir speichern personenbezogene Daten nur so lange, wie es für den jeweiligen Zweck erforderlich ist. Anfragen über Formulare, E-Mail oder WhatsApp löschen wir, sobald die Anfrage abschließend bearbeitet ist und keine weitere Kommunikation zu erwarten ist, sofern keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Kommt ein Vertrag zustande, bewahren wir die Daten im Rahmen der gesetzlichen Fristen auf (insbesondere sechs bzw. zehn Jahre nach Handelsgesetzbuch und Abgabenordnung). Server-Logfiles werden vom Hoster nur für einen kurzen, technisch erforderlichen Zeitraum gespeichert.</p>
+
+      <h2 id="rechte">14. Ihre Rechte</h2>
+      <p>Sie haben uns gegenüber folgende Rechte hinsichtlich der Sie betreffenden personenbezogenen Daten:</p>
       <ul>
-        <li>zur Erfüllung unserer gesetzlichen Mitteilungspflichten gem. Art. 6 I lit. c DS-GVO, hierzu zählen insbesondere Behörden (z.B. Sozialversicherungsträger, Finanzbehörden oder Strafverfolgungsbehörden)</li>
-        <li>zur Erfüllung eines Vertrages oder vorvertraglicher Pflichten gem. Art. 6 I lit. b DS-GVO (z.B. Zahlungsdienstleister)</li>
-        <li>auf Grund eines berechtigten Interesses gem. Art. 6 I lit. f DS-GVO (z.B. von uns beauftragte Dienstleistungsunternehmen wie Webhoster, externe Rechenzentren, Kreditinstitute, Druckereien, Kurierdienste, Wirtschaftsprüfungsdienstleister etc.)</li>
-        <li>auf Grund Ihrer Einwilligung gem. Art. 6 I lit. a DS-GVO</li>
+        <li>Recht auf Auskunft (Art. 15 DSGVO),</li>
+        <li>Recht auf Berichtigung (Art. 16 DSGVO),</li>
+        <li>Recht auf Löschung (Art. 17 DSGVO),</li>
+        <li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO),</li>
+        <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO),</li>
+        <li>Recht auf Widerruf erteilter Einwilligungen mit Wirkung für die Zukunft (Art. 7 Abs. 3 DSGVO).</li>
       </ul>
-      <p>Sollten Sie an Aktionen oder Gewinnspielen teilnehmen, mit uns einen Vertrag abschließen oder ähnliche Leistungen nutzen, die wir gemeinsam mit anderen Partnern anbieten, können wir Ihre Daten an externe Dienstleister weitergeben. Weitere Informationen erhalten Sie, bevor Sie Ihre Daten eingeben und direkt bei der Angebotsbeschreibung. Alle von uns beauftragten externen Dienstleister sind sorgfältig ausgewählt, an unsere Weisungen gebunden und werden von uns regelmäßig kontrolliert.</p>
-      <p>Wenn wir Dritte auf der Grundlage eines Auftragsverarbeitungsvertrages beauftragen, so beachten wir den Art. 28 DS-GVO.</p>
+      <p><strong>Widerspruchsrecht (Art. 21 DSGVO):</strong> Soweit wir Ihre Daten auf Grundlage berechtigter Interessen (Art. 6 Abs. 1 lit. f DSGVO) verarbeiten, haben Sie das Recht, aus Gründen, die sich aus Ihrer besonderen Situation ergeben, jederzeit Widerspruch gegen diese Verarbeitung einzulegen. Wir verarbeiten die Daten dann nicht mehr, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen, die Ihre Interessen überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.</p>
+      <p>Zur Ausübung Ihrer Rechte genügt eine formlose Nachricht an die unter Ziffer 1 genannten Kontaktdaten.</p>
+      <p><strong>Beschwerderecht:</strong> Sie haben außerdem das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren (Art. 77 DSGVO). Für uns zuständig ist:</p>
+      <p>Die Landesbeauftragte für Datenschutz und Informationsfreiheit der Freien Hansestadt Bremen<br>
+        Arndtstraße 1<br>
+        27570 Bremerhaven<br>
+        <a href="https://www.datenschutz.bremen.de" target="_blank" rel="noopener">www.datenschutz.bremen.de</a></p>
 
-      <h3>5.2 Weitergabe von personenbezogenen Daten außerhalb des europäischen Wirtschaftsraumes (EWR)</h3>
-      <p>Wir nutzen auf unserer Webseite Funktionen externer Anbieter mit Sitz im nichteuropäischen Ausland. Ihre personenbezogenen Daten können daher auch außerhalb der EU verarbeitet und gespeichert werden. Wir übermitteln Ihre personenbezogenen Daten außerhalb des europäischen Wirtschaftsraumes (EWR) nur, wenn dem Drittland durch die europäische Kommission ein angemessenes Datenschutzniveau bescheinigt wurde oder Datenschutzgarantien vorliegen. Daten können auch dann an einen nichteuropäischen Drittstaat übermittelt werden, wenn wir Sie darüber vorab informieren und Sie uns Ihre Einwilligung mitteilen. Zudem können wir mit dem Anbieter die Standardvertragsklauseln zum Schutz personenbezogener Daten vereinbaren.</p>
-      <p>Weitere Informationen finden Sie unter:<br>
-      <a href="http://ec.europa.eu/justice/data-protection/document/citizens-guide_en.pdf" target="_blank" rel="noopener">http://ec.europa.eu/justice/data-protection/document/citizens-guide_en.pdf</a></p>
-
-      <h3>5.3 Datenlöschung und Speicherdauer</h3>
-      <p>Ihre personenbezogenen Daten werden gelöscht oder gesperrt, wenn die Zwecke, für die sie erhoben oder auf sonstige Weise verarbeitet wurden, nicht mehr vorliegen. Wir speichern Ihre personenbezogenen Daten für den Zeitraum, in dem Ansprüche (z.B. gesetzliche Verjährungsfristen von bis zu 30 Jahren) gegen uns geltend gemacht werden können. Eine Datenspeicherung ist darüber hinaus nur möglich, wenn der europäische oder deutsche Gesetzgeber dies für Nachweis- und Aufbewahrungsfristen z.B. Handelsgesetzbuch (HGB), Abgabenordnung (AO) oder Geldwäschegesetz (GWG) festgeschrieben hat. Die Sperrung oder Löschung der personenbezogenen Daten wird durch uns vorgenommen, wenn eine gesetzlich normierte Speicherfrist abläuft. Etwas anderes gilt nur, wenn die Erforderlichkeit zur weiteren Speicherung der Daten für einen Vertragsabschluss oder eine Vertragserfüllung vorliegt.</p>
-
-      <h2>Ihre Rechte als betroffene Person</h2>
-      <p>Sie haben hinsichtlich Ihrer personenbezogenen Daten ein Recht auf</p>
-      <ul>
-        <li>Bestätigung und Auskunft,</li>
-        <li>Berichtigung,</li>
-        <li>Löschung,</li>
-        <li>Einschränkung der Verarbeitung,</li>
-        <li>Widerspruch gegen die Verarbeitung und</li>
-        <li>Datenübertragbarkeit.</li>
-      </ul>
-      <p>Zudem haben Sie das Recht, sich bei einer Datenschutzaufsichtsbehörde über die Verarbeitung Ihrer personenbezogenen Daten durch uns zu beschweren. Ihre Anfragen werden innerhalb von 30 Tagen bearbeitet. Wir können verlangen, dass Sie Ihrem Antrag eine Fotokopie des Nachweises Ihrer Identität beifügen.</p>
-
-      <!-- --- ab hier kannst du den restlichen Text in gleicher Weise weiterführen,
-           ich habe die Struktur vorgegeben, damit du ihn bei Bedarf einfach einkopieren
-           und in <h3>, <p> und <ul> einteilen kannst. --- -->
-
-      <p><em>– Ende der Datenschutzbelehrung –</em></p>
-    </article>
-  </main>
-
-      <h2>Name und Anschrift des für die Verarbeitung Verantwortlichen</h2>
-      <p>Als betroffene Person können Sie bei allen Fragen und Anregungen zum Datenschutz
-        direkt unseren für die Verarbeitung Verantwortlichen kontaktieren.</p>
-
-      <p><strong>Artex Trans GbR<br>
-         Norderneystraße 7<br>
-         28217 Bremen<br>
-         Deutschland</strong></p>
-
-      <p>E-Mail: <a href="mailto:info@artex-trans.de">info@artex-trans.de</a></p>
-
-      <!-- … hier den restlichen langen Datenschutz-Text einfügen … -->
-
+      <h2 id="sonstiges">15. Sonstiges</h2>
+      <p><strong>Pflicht zur Bereitstellung:</strong> Die Bereitstellung Ihrer Daten ist weder gesetzlich noch vertraglich vorgeschrieben. Ohne die in den Formularen als Pflichtfelder gekennzeichneten Angaben können wir Ihre Anfrage jedoch nicht bearbeiten.</p>
+      <p><strong>Keine automatisierte Entscheidungsfindung:</strong> Eine automatisierte Entscheidungsfindung einschließlich Profiling (Art. 22 DSGVO) findet nicht statt.</p>
+      <p><strong>Minderjährige:</strong> Unser Angebot richtet sich nicht an Personen unter 16 Jahren. Personen unter 16 Jahren dürfen uns ohne Zustimmung der Erziehungsberechtigten keine personenbezogenen Daten übermitteln.</p>
+      <p><strong>Änderungen:</strong> Wir passen diese Datenschutzerklärung an, sobald Änderungen der Website oder der Rechtslage dies erforderlich machen. Es gilt die jeweils aktuelle, auf dieser Seite veröffentlichte Fassung.</p>
     </article>
   </main>
 
   <!-- Footer Mount -->
   <div id="footer"></div>
+  <script src="js/footer.js" defer></script>
 
-  <!-- Header/Footer Loader (Pfad aus /footer!) -->
-  <script>
-    (function () {
-      function loadScript(src, cb){
-        var s = document.createElement('script');
-        s.src = src;
-        s.defer = true;
-        s.onload = function(){ cb && cb(true); };
-        s.onerror = function(){ cb && cb(false); };
-        document.head.appendChild(s);
-      }
-
-      // aus /footer/ eine Ebene nach oben
-      loadScript('../js/header.js', function(ok){
-        if (!ok) loadScript('../assets/js/header.js');
-      });
-      loadScript('../js/footer.js', function(ok){
-        if (!ok) loadScript('../assets/js/footer.js');
-      });
-    })();
-  </script>
 </body>
 </html>
-
-
-
 

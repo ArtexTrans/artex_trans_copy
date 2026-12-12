@@ -1,14 +1,11 @@
-// js/footer.js
+// js/footer.js – Fußzeile + Rückruf-Formular (Netlify Forms). Styles: assets/css/site.css
 (function () {
   const html = `
 <footer class="site-footer" id="kontakt">
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-left">
-        <img 
-        src="/assets/images/logos/logo.jpeg" 
-        alt="Artex-Trans Logo"
-        loading="eager">
+        <img class="ft-logo" src="/assets/images/logos/logo-badge.jpg" width="284" height="52" alt="Artex-Trans Autoagentur" loading="lazy">
         <h3>Kontakt</h3>
         <p>
           Norderneystraße 7<br>
@@ -17,8 +14,7 @@
         </p>
         <p>Tel.: <a href="tel:+494213965171">+49 (0) 421 3965171</a></p>
         <p>E-Mail: <a href="mailto:info@artex-trans.de">info@artex-trans.de</a></p>
-        <p>
-        <br>
+        <p class="ft-hours">
           <strong>Öffnungszeiten:</strong><br>
           Montag – Freitag: 10:00 – 18:00 Uhr<br>
           Samstag: 11:00 – 15:00 Uhr<br>
@@ -35,7 +31,7 @@
               method="POST"
               data-netlify="true"
               netlify-honeypot="bot-field"
-              action="/danke/">
+              action="/danke">
 
           <!-- required by Netlify -->
           <input type="hidden" name="form-name" value="callback">
@@ -59,12 +55,12 @@
             </div>
           </div>
 
-          <div class="f-col" style="margin-top:12px">
+          <div class="f-col">
             <label for="f_mail">Ihre E-Mail</label>
             <input id="f_mail" class="f-input" name="email" type="email" placeholder="Ihre E-Mail" required>
           </div>
 
-          <div class="f-col" style="margin-top:12px">
+          <div class="f-col">
             <label for="f_msg">Ihre Nachricht</label>
             <textarea id="f_msg" class="f-textarea" name="msg" placeholder="Ihre Nachricht"></textarea>
           </div>
@@ -86,36 +82,14 @@
     </div>
 
     <div class="footer-bottom">
-      <a href="datenschutz.html">Datenschutz</a><span class="sep">·</span>
-      <a href="agb.html">AGB</a><span class="sep">·</span>
-      <a href="impressum.html">Impressum</a>
+      <span>© ARTEX-TRANS Autoagentur</span>
+      <a href="/datenschutz">Datenschutz</a>
+      <a href="/agb">AGB</a>
+      <a href="/impressum">Impressum</a>
     </div>
   </div>
 </footer>`;
 
-  const style = `
-.site-footer{background:#fff;border-top:1px solid #e5e7eb;margin-top:42px}
-.footer-inner{width:min(100%,1180px);margin:0 auto;padding:28px 18px}
-.footer-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:flex-start}
-.ft-logo{height:48px;margin-bottom:14px}
-.footer-left h3,.footer-right h3{color:#13206f;margin:0 0 8px 0}
-.footer-left p{margin:.25rem 0;color:#61667a}
-.f-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.f-col{display:flex;flex-direction:column;gap:6px}
-.f-col label{font-size:.9rem;color:#0f174f;font-weight:600}
-.f-input,.f-textarea{width:100%;border:1px solid #d7d9e4;border-radius:10px;padding:12px 12px;background:#fff;outline:none;transition:border-color .2s, box-shadow .2s}
-.f-input:focus,.f-textarea:focus{border-color:#b7bce6;box-shadow:0 0 0 3px rgba(19,32,111,.08)}
-.f-textarea{min-height:120px;resize:vertical}
-.f-actions{display:flex;gap:12px;align-items:center;margin-top:10px}
-.btn-primary{background:#13206f;color:#fff;border:none;border-radius:999px;padding:10px 16px;font-weight:800;cursor:pointer}
-.btn-ghost{background:#fff;border:1px solid #cfd3e6;border-radius:999px;padding:10px 16px;font-weight:800;color:#0e175c;text-decoration:none}
-.f-note{font-size:.88rem;color:#7a7f93;margin-top:8px;max-width:44ch}
-.footer-bottom{border-top:1px solid #e5e7eb;margin-top:22px;padding-top:14px;text-align:center}
-.footer-bottom a{color:#2e3361;text-decoration:none}
-.footer-bottom a:hover{text-decoration:underline}
-.footer-bottom .sep{display:inline-block;margin:0 10px;color:#9aa0b4}
-@media(max-width:800px){.footer-grid{grid-template-columns:1fr}.f-row{grid-template-columns:1fr}}
-`;
 
   function encodeForm(formEl) {
     const fd = new FormData(formEl);
@@ -125,14 +99,6 @@
   }
 
   function render() {
-    // Styles einfügen
-    if (!document.querySelector("#atx-footer-style")) {
-      const s = document.createElement("style");
-      s.id = "atx-footer-style";
-      s.textContent = style;
-      document.head.appendChild(s);
-    }
-
     // HTML einfügen
     const target = document.getElementById("footer");
     if (target) target.innerHTML = html;
@@ -213,105 +179,8 @@
 })();
 
 
-// --- Quick Contact FAB (Phone + WhatsApp) with custom icons & rotate animation ---
+// --- Schnellkontakt (Telefon + WhatsApp) – Styles in assets/css/site.css ---
 (function () {
-  if (!document.getElementById('atx-quickcontact-style')) {
-    const css = `
-      .qc-wrap {
-        position: fixed;
-        right: 18px;
-        bottom: 18px;
-        z-index: 1500;
-        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-      }
-
-      .qc-list {
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-        margin: 0 0 10px 0;
-        padding: 0;
-        list-style: none;
-        align-items: flex-end;
-        pointer-events: none;
-      }
-      .qc-wrap.open .qc-list { pointer-events: auto; }
-
-      .qc-item {
-        transform: translateY(10px);
-        opacity: 0;
-        transition: all 0.25s ease;
-        position: relative;
-      }
-      .qc-wrap.open .qc-item { transform: translateY(0); opacity: 1; }
-
-      .qc-btn, .qc-toggle {
-        width: 56px; height: 56px;
-        border-radius: 999px; border: none;
-        cursor: pointer; display: grid; place-items: center;
-        box-shadow: 0 10px 30px rgba(0,0,0,.2);
-        text-decoration: none;
-      }
-      .qc-btn img, .qc-btn svg, .qc-toggle img, .qc-toggle svg {
-        width: 28px; height: 28px; display: block;
-      }
-
-      .qc-btn.qc-wa img { width: 52px; height: 52px; object-fit: contain; }
-
-      .qc-phone { background: #25d366; color: #fff; }
-      .qc-wa { background: #1ebe5d; color: #fff; }
-      .qc-toggle { background: #13206f; color: #fff; position: relative; }
-
-      .qc-toggle .qc-chat-icon {
-        transition: transform .25s ease, opacity .2s ease;
-        transform: rotate(0deg);
-        opacity: 1;
-      }
-      .qc-toggle .qc-close-icon {
-        position: absolute;
-        width: 24px; height: 24px;
-        opacity: 0;
-        transition: opacity .2s ease, transform .25s ease;
-        transform: rotate(-90deg);
-      }
-      .qc-toggle[aria-expanded="true"] .qc-chat-icon {
-        transform: rotate(135deg);
-        opacity: 0;
-      }
-      .qc-toggle[aria-expanded="true"] .qc-close-icon {
-        opacity: 1;
-        transform: rotate(0deg);
-      }
-
-      .qc-label {
-        position: absolute;
-        right: 66px;
-        background: #ffffff;
-        color: #13206f;
-        border: 1px solid #e5e7eb;
-        padding: 6px 10px;
-        border-radius: 999px;
-        font-weight: 700;
-        font-size: 12px;
-        box-shadow: 0 8px 20px rgba(0,0,0,.12);
-        opacity: 0;
-        transition: opacity .2s ease;
-        pointer-events: none;
-        white-space: nowrap;
-      }
-      .qc-wrap.open .qc-item:hover .qc-label { opacity: 1; }
-
-      @media (max-width: 480px) {
-        .qc-wrap { right: 14px; bottom: 14px; }
-        .qc-btn, .qc-toggle { width: 52px; height: 52px; }
-      }
-    `;
-    const s = document.createElement('style');
-    s.id = 'atx-quickcontact-style';
-    s.textContent = css;
-    document.head.appendChild(s);
-  }
-
   const wrap = document.createElement('div');
   wrap.className = 'qc-wrap';
   wrap.innerHTML = `
@@ -331,7 +200,7 @@
            href="https://wa.me/491712759067?text=Hallo%20Artex-Trans%2C%20ich%20habe%20eine%20Frage."
            target="_blank" rel="noopener nofollow"
            aria-label="WhatsApp Nachricht senden">
-          <img src="assets/images/footer/whatsapp.png" alt="" loading="lazy">
+          <img src="/assets/images/footer/whatsapp.png" alt="" width="52" height="52" loading="lazy">
         </a>
         <span class="qc-label" role="presentation">WhatsApp</span>
       </li>
@@ -339,7 +208,7 @@
 
     <button class="qc-toggle" type="button"
             aria-label="Schnellkontakt öffnen" aria-expanded="false">
-      <img class="qc-chat-icon" src="assets/images/footer/chat.png" alt="" />
+      <img class="qc-chat-icon" src="/assets/images/footer/chat.png" alt="" width="28" height="28">
       <svg class="qc-close-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
       </svg>
@@ -369,5 +238,40 @@
       toggle.setAttribute('aria-expanded', 'false');
       toggle.setAttribute('aria-label', 'Schnellkontakt öffnen');
     }
+  });
+})();
+
+
+// --- Elfsight-Widgets: Lade-Platzhalter entfernen, sobald das Widget sichtbar ist ---
+(function () {
+  function watch() {
+    document.querySelectorAll(".widget-slot").forEach(function (slot) {
+      function done() { slot.classList.add("is-loaded"); }
+      var mo = new MutationObserver(function () {
+        var app = slot.querySelector('[class*="elfsight-app"]');
+        if (app && app.offsetHeight > 60) { done(); mo.disconnect(); }
+      });
+      mo.observe(slot, { childList: true, subtree: true });
+      setTimeout(function () { done(); mo.disconnect(); }, 12000);
+    });
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch);
+  else watch();
+})();
+
+// --- Google Maps erst nach Klick laden (2-Klick-Lösung) ---
+(function () {
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".map-consent-btn");
+    if (!btn) return;
+    var box = btn.closest(".map-consent");
+    var f = document.createElement("iframe");
+    f.src = box.getAttribute("data-src");
+    f.title = box.getAttribute("data-title") || "Karte";
+    f.loading = "lazy";
+    f.referrerPolicy = "no-referrer-when-downgrade";
+    f.allowFullscreen = true;
+    box.innerHTML = "";
+    box.appendChild(f);
   });
 })();
