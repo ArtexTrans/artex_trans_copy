@@ -6,6 +6,17 @@
   <title>Kontakt – Artex-Trans Autoagentur</title>
   <meta name="description" content="Kontakt zur Artex-Trans Autoagentur: Norderneystraße 7, 28217 Bremen. Telefon 0421 3965171, E-Mail info@artex-trans.de.">
   <meta name="theme-color" content="#13206f">
+  <link rel="canonical" href="https://artex-trans.de/kontakt">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ARTEX-TRANS Autoagentur">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Kontakt – Artex-Trans Autoagentur">
+  <meta property="og:description" content="Kontakt zur Artex-Trans Autoagentur: Norderneystraße 7, 28217 Bremen. Telefon 0421 3965171, E-Mail info@artex-trans.de.">
+  <meta property="og:url" content="https://artex-trans.de/kontakt">
+  <meta property="og:image" content="https://artex-trans.de/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/images/logos/favicon-48.png">
   <link rel="apple-touch-icon" href="assets/images/logos/apple-touch-icon.png">
 
@@ -14,7 +25,7 @@
   <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Gemeinsame Styles (Kopfzeile, Fußzeile, Grundlayout) -->
-  <link rel="stylesheet" href="assets/css/site.css?v=4">
+  <link rel="stylesheet" href="assets/css/site.css?v=6">
   <link rel="preload" as="image" href="assets/images/logos/logo-badge.jpg">
 
   <style>
@@ -254,10 +265,14 @@
 
     <!-- Karte -->
     <div class="map">
-      <iframe
-        src="https://www.google.com/maps?&q=Artex-Trans%20Autoagentur%2C%20Norderneystra%C3%9Fe%207%2C%2028217%20Bremen&output=embed"
-        width="100%" height="350" style="border:0;" allowfullscreen="" loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"></iframe>
+      <div class="map-consent" style="--map-h:350px" data-src="https://www.google.com/maps?q=Artex-Trans%20Autoagentur%2C%20Norderneystra%C3%9Fe%207%2C%2028217%20Bremen&amp;output=embed" data-title="Karte – Artex-Trans Autoagentur">
+          <div class="map-consent-inner">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            <strong>Norderneystraße 7, 28217 Bremen</strong>
+            <button type="button" class="map-consent-btn">Karte anzeigen</button>
+            <small>Beim Laden der Karte werden Daten an Google übertragen. <a href="/datenschutz#maps">Mehr erfahren</a></small>
+          </div>
+        </div>
     </div>
 
     <!-- Routenplaner-Button -->

@@ -5,7 +5,7 @@
   <div class="footer-inner">
     <div class="footer-grid">
       <div class="footer-left">
-        <img class="ft-logo" src="assets/images/logos/logo-badge.jpg" width="284" height="52" alt="Artex-Trans Autoagentur" loading="lazy">
+        <img class="ft-logo" src="/assets/images/logos/logo-badge.jpg" width="284" height="52" alt="Artex-Trans Autoagentur" loading="lazy">
         <h3>Kontakt</h3>
         <p>
           Norderneystraße 7<br>
@@ -31,7 +31,7 @@
               method="POST"
               data-netlify="true"
               netlify-honeypot="bot-field"
-              action="/danke/">
+              action="/danke">
 
           <!-- required by Netlify -->
           <input type="hidden" name="form-name" value="callback">
@@ -83,9 +83,9 @@
 
     <div class="footer-bottom">
       <span>© ARTEX-TRANS Autoagentur</span>
-      <a href="datenschutz.html">Datenschutz</a>
-      <a href="agb.html">AGB</a>
-      <a href="impressum.html">Impressum</a>
+      <a href="/datenschutz">Datenschutz</a>
+      <a href="/agb">AGB</a>
+      <a href="/impressum">Impressum</a>
     </div>
   </div>
 </footer>`;
@@ -200,7 +200,7 @@
            href="https://wa.me/491712759067?text=Hallo%20Artex-Trans%2C%20ich%20habe%20eine%20Frage."
            target="_blank" rel="noopener nofollow"
            aria-label="WhatsApp Nachricht senden">
-          <img src="assets/images/footer/whatsapp.png" alt="" width="52" height="52" loading="lazy">
+          <img src="/assets/images/footer/whatsapp.png" alt="" width="52" height="52" loading="lazy">
         </a>
         <span class="qc-label" role="presentation">WhatsApp</span>
       </li>
@@ -208,7 +208,7 @@
 
     <button class="qc-toggle" type="button"
             aria-label="Schnellkontakt öffnen" aria-expanded="false">
-      <img class="qc-chat-icon" src="assets/images/footer/chat.png" alt="" width="28" height="28">
+      <img class="qc-chat-icon" src="/assets/images/footer/chat.png" alt="" width="28" height="28">
       <svg class="qc-close-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
         <path d="M6 6l12 12M18 6L6 18" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
       </svg>
@@ -257,4 +257,21 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", watch);
   else watch();
+})();
+
+// --- Google Maps erst nach Klick laden (2-Klick-Lösung) ---
+(function () {
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest(".map-consent-btn");
+    if (!btn) return;
+    var box = btn.closest(".map-consent");
+    var f = document.createElement("iframe");
+    f.src = box.getAttribute("data-src");
+    f.title = box.getAttribute("data-title") || "Karte";
+    f.loading = "lazy";
+    f.referrerPolicy = "no-referrer-when-downgrade";
+    f.allowFullscreen = true;
+    box.innerHTML = "";
+    box.appendChild(f);
+  });
 })();

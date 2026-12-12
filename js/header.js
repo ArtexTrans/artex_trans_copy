@@ -27,7 +27,8 @@
     "garantie.html": "Garantie",
     "impressum.html": "Impressum",
     "agb.html": "AGB",
-    "datenschutz.html": "Datenschutz"
+    "datenschutz.html": "Datenschutz",
+    "danke.html": "Vielen Dank"
   };
   var SERVICE_PAGES = ["service_inzahlungnahme.html", "service_export.html", "service_aufbereitung.html", "garantie.html"];
 
@@ -43,12 +44,12 @@
     });
   }
   function navLink(href, label) {
-    var active = href.toLowerCase() === file ? " is-active" : "";
+    var active = (href.replace(/^\//, "").toLowerCase() + ".html") === file ? " is-active" : "";
     var aria = active ? ' aria-current="page"' : "";
     return '<a class="hdr-link' + active + '"' + aria + ' href="' + href + '">' + label + "</a>";
   }
   function ddItem(href, label) {
-    var active = href.toLowerCase() === file ? " is-active" : "";
+    var active = (href.replace(/^\//, "").toLowerCase() + ".html") === file ? " is-active" : "";
     var aria = active ? ' aria-current="page"' : "";
     return '<a class="hdr-dd-item' + active + '"' + aria + ' role="menuitem" href="' + href + '">' + label + "</a>";
   }
@@ -66,8 +67,8 @@
       "</div></div>" +
 
       '<div class="hdr">' +
-        '<a class="hdr-logo" href="index.html" aria-label="Artex-Trans – zur Startseite">' +
-          '<img src="assets/images/logos/logo-badge.jpg" width="284" height="52" alt="Artex-Trans Autoagentur" fetchpriority="high" decoding="sync">' +
+        '<a class="hdr-logo" href="/" aria-label="Artex-Trans – zur Startseite">' +
+          '<img src="/assets/images/logos/logo-badge.jpg" width="284" height="52" alt="Artex-Trans Autoagentur" fetchpriority="high" decoding="sync">' +
         "</a>" +
 
         '<button class="hdr-burger" type="button" aria-label="Menü öffnen" aria-controls="mainNav" aria-expanded="false">' +
@@ -75,24 +76,24 @@
         "</button>" +
 
         '<nav class="hdr-nav" id="mainNav" aria-label="Hauptnavigation">' +
-          navLink("unser_autohaus.html", "Unser Autohaus") +
-          navLink("Fahrzeugbestand.html", "Fahrzeugbestand") +
+          navLink("/unser_autohaus", "Unser Autohaus") +
+          navLink("/fahrzeugbestand", "Fahrzeugbestand") +
           '<div class="hdr-dd" data-dd>' +
             '<button class="hdr-dd-toggle' + serviceActive + '" type="button" aria-haspopup="true" aria-expanded="false">' +
               'Service <svg class="dd-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>' +
             "</button>" +
             '<div class="hdr-dd-menu" role="menu">' +
-              ddItem("service_inzahlungnahme.html", "Inzahlungnahme") +
-              ddItem("service_export.html", "Zulassung &amp; Export") +
-              ddItem("service_aufbereitung.html", "KFZ-Aufbereitung") +
-              ddItem("garantie.html", "Garantie") +
+              ddItem("/service_inzahlungnahme", "Inzahlungnahme") +
+              ddItem("/service_export", "Zulassung &amp; Export") +
+              ddItem("/service_aufbereitung", "KFZ-Aufbereitung") +
+              ddItem("/garantie", "Garantie") +
             "</div>" +
           "</div>" +
-          navLink("Kontakt.html", "Kontakt") +
-          navLink("terminbuchung.html", "Terminbuchung") +
+          navLink("/kontakt", "Kontakt") +
+          navLink("/terminbuchung", "Terminbuchung") +
 
           '<a class="hdr-cta hdr-cta-desk" href="' + MOBILE_DE + '" target="_blank" rel="noopener">' +
-            '<img src="assets/images/emojis/mobile.png" alt="" width="18" height="18">Fahrzeugauswahl' +
+            '<img src="/assets/images/emojis/mobile.png" alt="" width="18" height="18">Fahrzeugauswahl' +
           "</a>" +
           '<a class="hdr-cta hdr-cta-menu" href="' + MOBILE_DE + '" target="_blank" rel="noopener">' +
             ICON.car + "Fahrzeugauswahl (mobile.de)" +
@@ -218,7 +219,7 @@
       ["preconnect", "https://core.service.elfsight.com", true],
       ["prefetch", "https://elfsightcdn.com/platform.js", false]
     ];
-    if (file !== "fahrzeugbestand.html") hints.push(["prefetch", "Fahrzeugbestand.html", false]);
+    if (file !== "fahrzeugbestand.html") hints.push(["prefetch", "/fahrzeugbestand", false]);
     hints.forEach(function (h) {
       var l = document.createElement("link");
       l.rel = h[0];

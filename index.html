@@ -6,6 +6,64 @@
   <title>Artex-Trans Autoagentur – An- & Verkauf seit über einem Jahrzehnt</title>
   <meta name="description" content="Artex-Trans Autoagentur in Bremen – An- und Verkauf von Gebrauchtwagen seit über einem Jahrzehnt. Inzahlungnahme, Zulassung, Export, Aufbereitung und Garantie.">
   <meta name="theme-color" content="#13206f">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "AutoDealer",
+  "name": "ARTEX-TRANS Autoagentur",
+  "legalName": "ARTEX-TRANS Autoagentur – A. Tatoyan & E. Gutjahr GbR",
+  "url": "https://artex-trans.de/",
+  "logo": "https://artex-trans.de/assets/images/logos/logo-badge.jpg",
+  "image": "https://artex-trans.de/assets/images/og-image.jpg",
+  "description": "Artex-Trans Autoagentur in Bremen – An- und Verkauf von Gebrauchtwagen seit über einem Jahrzehnt. Inzahlungnahme, Zulassung, Export, Aufbereitung und Garantie.",
+  "telephone": "+49 421 3965171",
+  "faxNumber": "+49 421 3965185",
+  "email": "info@artex-trans.de",
+  "vatID": "DE263185678",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Norderneystraße 7",
+    "postalCode": "28217",
+    "addressLocality": "Bremen",
+    "addressCountry": "DE"
+  },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "10:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "11:00",
+      "closes": "15:00"
+    }
+  ],
+  "sameAs": [
+    "https://www.instagram.com/artextrans/",
+    "https://home.mobile.de/ARTEXTRANSGBR"
+  ]
+}
+  </script>
+  <link rel="canonical" href="https://artex-trans.de/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="ARTEX-TRANS Autoagentur">
+  <meta property="og:locale" content="de_DE">
+  <meta property="og:title" content="Artex-Trans Autoagentur – An- & Verkauf seit über einem Jahrzehnt">
+  <meta property="og:description" content="Artex-Trans Autoagentur in Bremen – An- und Verkauf von Gebrauchtwagen seit über einem Jahrzehnt. Inzahlungnahme, Zulassung, Export, Aufbereitung und Garantie.">
+  <meta property="og:url" content="https://artex-trans.de/">
+  <meta property="og:image" content="https://artex-trans.de/assets/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="48x48" href="assets/images/logos/favicon-48.png">
   <link rel="apple-touch-icon" href="assets/images/logos/apple-touch-icon.png">
 
@@ -14,7 +72,7 @@
   <link rel="preload" href="assets/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <!-- Gemeinsame Styles (Kopfzeile, Fußzeile, Grundlayout) -->
-  <link rel="stylesheet" href="assets/css/site.css?v=4">
+  <link rel="stylesheet" href="assets/css/site.css?v=6">
   <link rel="preload" as="image" href="assets/images/logos/logo-badge.jpg">
   <link rel="preload" as="image" href="assets/images/Unser_Autohaus/banner.jpg" fetchpriority="high">
 
@@ -323,6 +381,105 @@
       border: 2px solid #fff !important;
     }
 
+    /* ---------- VERTRAUEN / KENNZAHLEN ---------- */
+    .trust{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:14px;
+    }
+    .trust-item{
+      display:flex;
+      gap:14px;
+      align-items:flex-start;
+      background:#fff;
+      border:1px solid #e6e8f1;
+      border-radius:20px;
+      padding:18px;
+      box-shadow:0 4px 16px rgba(0,0,0,.04);
+    }
+    .trust-ico{
+      flex:0 0 46px; height:46px; border-radius:14px;
+      display:grid; place-items:center;
+      background:linear-gradient(135deg,#1d2c8f,var(--brand));
+      color:#fff;
+      box-shadow:0 8px 18px rgba(19,32,111,.25);
+    }
+    .trust-ico svg{ width:24px; height:24px; }
+    .trust-item strong{ display:block; font-family:"Bebas Neue",sans-serif; font-weight:400; font-size:1.7rem; letter-spacing:.04em; color:var(--brand); line-height:1; margin:2px 0 4px; }
+    .trust-item span{ color:var(--muted); font-size:.9rem; line-height:1.4; }
+
+    /* ---------- SO FUNKTIONIERT'S ---------- */
+    .steps{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:18px;
+      counter-reset:step;
+      position:relative;
+    }
+    .step{
+      position:relative;
+      background:#fff;
+      border:1px solid #e6e8f1;
+      border-radius:22px;
+      padding:26px 22px 22px;
+      box-shadow:var(--shadow);
+    }
+    .step::before{
+      counter-increment:step;
+      content:counter(step);
+      display:grid; place-items:center;
+      width:42px; height:42px; border-radius:999px;
+      background:var(--brand); color:#fff;
+      font-weight:800; font-size:1.1rem;
+      margin-bottom:14px;
+      box-shadow:0 0 0 6px #eef1ff;
+    }
+    .step h3{ margin:0 0 6px; color:var(--brand); font-size:1.1rem; }
+    .step p{ margin:0 0 14px; color:var(--muted); font-size:.92rem; line-height:1.55; }
+    .step a{ color:var(--brand); font-weight:700; text-decoration:none; font-size:.92rem; }
+    .step a:hover{ text-decoration:underline; text-underline-offset:3px; }
+
+    /* ---------- BEWERTUNGEN ---------- */
+    .reviews-wrap{
+      background:#fff;
+      border:1px solid #e6e8f1;
+      border-radius:var(--radius-lg);
+      box-shadow:var(--shadow);
+      padding:clamp(18px,3vw,30px);
+    }
+    .reviews-wrap .widget-slot{ min-height:260px; }
+    .reviews-clip{ position:relative; max-height:560px; overflow:hidden; transition:max-height .6s var(--reveal-ease); }
+    .reviews-clip::after{
+      content:""; position:absolute; left:0; right:0; bottom:0; height:140px;
+      background:linear-gradient(rgba(255,255,255,0), #fff 85%);
+      pointer-events:none; transition:opacity .3s ease;
+    }
+    .reviews-clip.is-open{ max-height:none; }
+    .reviews-clip.is-open::after{ opacity:0; }
+    .reviews-more{
+      display:block; margin:14px auto 0;
+      background:#fff; color:var(--brand); border:2px solid var(--brand); border-radius:999px;
+      padding:.65rem 1.4rem; font-weight:800; cursor:pointer;
+      transition:background-color .2s ease, color .2s ease;
+    }
+    .reviews-more:hover{ background:var(--brand); color:#fff; }
+    @media (max-width:640px){ .reviews-clip{ max-height:480px; } }
+
+    /* Einblenden beim Scrollen für neue Abschnitte */
+    .reveal{ opacity:0; transform:translateY(18px); }
+    .reveal.reveal-in{ animation:reveal-up var(--reveal-dur) var(--reveal-ease) forwards; }
+    .reveal.reveal-in[data-i]{ animation-delay:calc(var(--i,0) * 90ms); }
+
+    @media (max-width:1100px){
+      .trust{ grid-template-columns:repeat(2,1fr); }
+    }
+    @media (max-width:760px){
+      .steps{ grid-template-columns:1fr; }
+    }
+    @media (max-width:520px){
+      .trust{ grid-template-columns:1fr; }
+    }
+
     /* ---------- VEHICLE BAND ---------- */
     .band{
       position:relative;
@@ -390,20 +547,19 @@
       border-bottom:1px solid #e5e7eb;
     }
     .card-body{padding:16px 18px;}
-    .map-embed{
-      width:100%;
-      height:370px;
-      border:0;
-    }
 
     .contact-lines{
       line-height:1.6;
       font-weight:600;
     }
-    .contact-lines span{
-      display:block;
-      margin-bottom:2px;
+    .contact-lines .cl{
+      display:flex; gap:10px; align-items:flex-start;
+      margin-bottom:10px; text-decoration:none; color:inherit;
     }
+    .contact-lines .cl svg{ width:18px; height:18px; flex:0 0 auto; margin-top:3px; color:var(--brand); }
+    .contact-lines a.cl:hover span{ color:var(--brand); text-decoration:underline; text-underline-offset:3px; }
+    .hours{ margin-top:14px; padding-top:14px; border-top:1px solid #e5e7eb; font-size:.92rem; color:var(--muted); line-height:1.7; }
+    .hours strong{ color:var(--ink); }
     .contact-label{
       font-size:.8rem;
       text-transform:uppercase;
@@ -453,15 +609,22 @@
     padding: 20px 12px 24px;
   }
   .services{
-    grid-template-columns: 1fr;   /* 👉 nur noch 1 Karte pro Reihe */
+    grid-template-columns: 1fr 1fr;
+    gap:10px;
   }
   .svc{
-    padding: 18px 14px;
+    padding: 16px 10px 14px;
+    border-radius:18px;
+    display:flex; flex-direction:column; align-items:center;
   }
+  .svc .icon img{ width:40px; }
+  .svc h3{ font-size:.92rem; hyphens:manual; overflow-wrap:normal; }
+  .svc p{ font-size:.8rem; line-height:1.45; margin-bottom:10px; }
+  .svc a{ margin-top:auto; font-size:.8rem; padding:.4rem .8rem; }
 }
 
     @media (prefers-reduced-motion:reduce){
-      .hero-inner,.hero p,.hero-chips,.hero-actions,.svc,.band,.card{
+      .hero-inner,.hero p,.hero-chips,.hero-actions,.svc,.band,.card,.reveal{
         animation:none!important;
         opacity:1!important;
         transform:none!important;
@@ -531,7 +694,7 @@
       </div>
 
       <div class="hero-actions">
-        <a class="btn btn-hero" href="Fahrzeugbestand.html">Fahrzeugbestand ansehen</a>
+        <a class="btn btn-hero" href="/fahrzeugbestand">Fahrzeugbestand ansehen</a>
         <a class="btn btn-ghost" href="#services">Unsere Serviceleistungen</a>
       </div>
     </div>
@@ -554,7 +717,7 @@
   </div>
   <h3>Inzahlungnahme</h3>
   <p>Wir verrechnen Ihr aktuelles Fahrzeug bequem beim Neukauf.</p>
-  <a href="service_inzahlungnahme.html">Mehr erfahren</a>
+  <a href="/service_inzahlungnahme">Mehr erfahren</a>
 </article>
 
 <!-- 2 -->
@@ -562,9 +725,9 @@
   <div class="icon">
     <img src="assets/images/emojis/index/Fahrzeugauslieferung.png" alt="Icon Fahrzeugauslieferung">
   </div>
-  <h3>Fahrzeugauslieferung</h3>
+  <h3>Fahrzeug&shy;auslieferung</h3>
   <p>Deutschlandweite Lieferung Ihres neuen Fahrzeugs.</p>
-  <a href="service_export.html">Mehr erfahren</a>
+  <a href="/service_export">Mehr erfahren</a>
 </article>
 
 <!-- 3 -->
@@ -574,7 +737,7 @@
   </div>
   <h3>Zulassungs-Service</h3>
   <p>Auf Wunsch übernehmen wir die Zulassung in Bremen & Umgebung.</p>
-  <a href="service_export.html">Mehr erfahren</a>
+  <a href="/service_export">Mehr erfahren</a>
 </article>
 
 <!-- 5: Exportservice -->
@@ -584,7 +747,7 @@
   </div>
   <h3>Exportservice</h3>
   <p>Abwicklung von Fahrzeugexporten inkl. Dokumente und Zollvorbereitung.</p>
-  <a href="service_export.html">Mehr erfahren</a>
+  <a href="/service_export">Mehr erfahren</a>
 </article>
 
 <!-- 4 -->
@@ -594,7 +757,7 @@
   </div>
   <h3>Aufbereitung</h3>
   <p>Innen & außen mit unseren Profi-Partnern – wie neu!</p>
-  <a href="service_aufbereitung.html">Mehr erfahren</a>
+  <a href="/service_aufbereitung">Mehr erfahren</a>
 </article>
 
 <!-- 6: Garantie -->
@@ -604,7 +767,7 @@
   </div>
   <h3>Garantie</h3>
   <p>Optionale Garantiepakete für mehr Sicherheit nach dem Kauf.</p>
-  <a href="garantie.html">Mehr erfahren</a>
+  <a href="/garantie">Mehr erfahren</a>
 </article>
 
 <!-- 7: Lackversiegelung -->
@@ -612,9 +775,9 @@
   <div class="icon">
     <img src="assets/images/emojis/index/Wachs.png" alt="Icon Lackversiegelung &amp; Wachs">
   </div>
-  <h3>Lackversiegelung &amp; Wachs</h3>
+  <h3>Lack&shy;versiegelung &amp; Wachs</h3>
   <p>Langanhaltender Glanz und Schutz für Ihren Lack.</p>
-  <a href="service_aufbereitung.html">Mehr erfahren</a>
+  <a href="/service_aufbereitung">Mehr erfahren</a>
 </article>
 
 <!-- 8: Felgen & Reifen -->
@@ -624,13 +787,51 @@
   </div>
   <h3>Felgen- &amp; Reifenpflege</h3>
   <p>Reinigung sowie Kunststoff- und Gummiaufbereitung.</p>
-  <a href="service_aufbereitung.html">Mehr erfahren</a>
+  <a href="/service_aufbereitung">Mehr erfahren</a>
 </article>
 
       </div>
     </div>
   </div>
 </section>
+
+  <!-- VERTRAUEN -->
+  <section class="section" aria-label="Warum Artex-Trans">
+    <div class="wrap">
+      <h2 class="h2">Warum Artex-Trans?</h2>
+      <div class="trust js-stagger">
+        <div class="trust-item reveal" data-i><div class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14 -1.5 8 5-3 5 3-1.5-8"/></svg></div><div><strong>Seit 2011</strong><span>Händler auf mobile.de – ausgezeichnet für 10 Jahre Partnerschaft</span></div></div>
+        <div class="trust-item reveal" data-i><div class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div><div><strong>10+ Jahre</strong><span>Erfahrung im An- und Verkauf in Bremen</span></div></div>
+        <div class="trust-item reveal" data-i><div class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div><div><strong>Geprüft</strong><span>Gründlicher Qualitätscheck vor jeder Übergabe</span></div></div>
+        <div class="trust-item reveal" data-i><div class="trust-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h11v10H3zM14 9h4l3 3v4h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/></svg></div><div><strong>Deutschlandweit</strong><span>Auslieferung, Zulassung und Export aus einer Hand</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SO FUNKTIONIERT'S -->
+  <section class="section" aria-label="So funktioniert es">
+    <div class="wrap">
+      <h2 class="h2">So einfach geht's</h2>
+      <p class="section-sub">In drei Schritten zu Ihrem nächsten Fahrzeug.</p>
+      <div class="steps js-stagger">
+        <article class="step reveal" data-i>
+          <h3>Fahrzeug finden</h3>
+          <p>Stöbern Sie in unserem aktuellen Bestand auf mobile.de oder sehen Sie sich die neuesten Fahrzeuge auf Instagram an.</p>
+          <a href="/fahrzeugbestand">Zum Fahrzeugbestand →</a>
+        </article>
+        <article class="step reveal" data-i>
+          <h3>Besichtigen &amp; Probe fahren</h3>
+          <p>Vereinbaren Sie telefonisch oder per WhatsApp einen Termin – wir nehmen uns Zeit für Ihre Fragen.</p>
+          <a href="/terminbuchung">Termin vereinbaren →</a>
+        </article>
+        <article class="step reveal" data-i>
+          <h3>Losfahren</h3>
+          <p>Auf Wunsch rechnen wir Ihr altes Fahrzeug an, übernehmen die Zulassung und liefern deutschlandweit.</p>
+          <a href="/service_inzahlungnahme">Inzahlungnahme anfragen →</a>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <!-- VEHICLE BAND -->
   <section class="section">
@@ -640,8 +841,23 @@
           <h2 class="h2" style="color:#fff;">Unsere Fahrzeuge</h2>
           <p>Von SUV bis Kleinwagen, vom Kombi bis zum Transporter – jedes Fahrzeug erhält
              einen gründlichen Qualitätscheck vor Übergabe.</p>
-          <a class="btn" href="Fahrzeugbestand.html">🚗 Fahrzeugauswahl</a>
+          <a class="btn" href="/fahrzeugbestand">Zum Fahrzeugbestand</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BEWERTUNGEN (Elfsight wird erst geladen, wenn der Abschnitt in Sicht kommt) -->
+  <section class="section" aria-label="Kundenbewertungen" id="bewertungen">
+    <div class="wrap">
+      <h2 class="h2">Das sagen unsere Kunden</h2>
+      <div class="reviews-wrap reveal">
+        <div class="reviews-clip" id="reviewsClip">
+          <div class="widget-slot">
+            <div class="elfsight-app-20f1db99-e699-4af8-ba5d-e71b18660505" data-elfsight-app-lazy></div>
+          </div>
+        </div>
+        <button type="button" class="reviews-more" id="reviewsMore" aria-expanded="false" aria-controls="reviewsClip">Weitere Bewertungen anzeigen</button>
       </div>
     </div>
   </section>
@@ -651,14 +867,17 @@
     <div class="wrap grid-2 js-stagger">
       <div class="card" data-i>
         <h3>Anfahrt</h3>
-        <iframe class="map-embed"
-          src="https://www.google.com/maps?q=Norderneystra%C3%9Fe%207%2C%2028217%20Bremen&output=embed"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
-          title="Karte – Artex-Trans Autoagentur"></iframe>
+        <div class="map-consent" style="--map-h:370px" data-src="https://www.google.com/maps?q=Norderneystra%C3%9Fe%207%2C%2028217%20Bremen&amp;output=embed" data-title="Karte – Artex-Trans Autoagentur">
+          <div class="map-consent-inner">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+            <strong>Norderneystraße 7, 28217 Bremen</strong>
+            <button type="button" class="map-consent-btn">Karte anzeigen</button>
+            <small>Beim Laden der Karte werden Daten an Google übertragen. <a href="/datenschutz#maps">Mehr erfahren</a></small>
+          </div>
+        </div>
         <div class="card-body">
           <a class="btn btn-small" href="https://www.google.com/maps/dir/?api=1&destination=Norderneystra%C3%9Fe+7%2C+28217+Bremen"
-             target="_blank" rel="noopener">📍 Routenplaner öffnen</a>
+             target="_blank" rel="noopener">Routenplaner öffnen</a>
         </div>
       </div>
 
@@ -667,10 +886,15 @@
         <div class="card-body">
           <div class="contact-label">Direkt zu uns</div>
           <div class="contact-lines">
-            <span>📍 Norderneystraße 7</span>
-            <span>28217 Bremen, Deutschland</span>
-            <span>📞 Tel.: +49&nbsp;(0)&nbsp;421&nbsp;3965171</span>
-            <span>✉️ E-Mail: info@artex-trans.de</span>
+            <span class="cl"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Norderneystraße 7<br>28217 Bremen, Deutschland</span></span>
+            <a class="cl" href="tel:+494213965171"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25c1.1.37 2.3.57 3.6.57a1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1L6.6 10.8z"/></svg><span>+49&nbsp;(0)&nbsp;421&nbsp;3965171</span></a>
+            <a class="cl" href="mailto:info@artex-trans.de"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.6 7H4v.6l8 5.6 8-5.6V7h-.6L12 12.2z"/></svg><span>info@artex-trans.de</span></a>
+          </div>
+          <div class="hours">
+            <strong>Öffnungszeiten</strong><br>
+            Mo – Fr: 10:00 – 18:00 Uhr<br>
+            Sa: 11:00 – 15:00 Uhr<br>
+            So: geschlossen
           </div>
           <div class="contact-actions">
             <a class="btn btn-small" href="tel:+494213965171">Jetzt anrufen</a>
@@ -684,6 +908,31 @@
   <!-- Footer mount -->
   <div id="footer"></div>
   <script src="js/footer.js" defer></script>
+
+
+  <!-- Bewertungs-Widget erst kurz vor dem Sichtbarwerden laden -->
+  <script>
+    (function(){
+      var sec = document.getElementById('bewertungen');
+      if (!sec) return;
+      function load(){
+        if (window.__elfsightLoaded) return; window.__elfsightLoaded = true;
+        var s = document.createElement('script'); s.src = 'https://elfsightcdn.com/platform.js'; s.async = true;
+        document.body.appendChild(s);
+      }
+      if (!('IntersectionObserver' in window)) return load();
+      var io = new IntersectionObserver(function(e){ if (e[0].isIntersecting){ load(); io.disconnect(); } }, {rootMargin:'600px 0px'});
+      io.observe(sec);
+
+      var clip = document.getElementById('reviewsClip'), more = document.getElementById('reviewsMore');
+      more.addEventListener('click', function(){
+        var open = clip.classList.toggle('is-open');
+        more.setAttribute('aria-expanded', open ? 'true' : 'false');
+        more.textContent = open ? 'Weniger anzeigen' : 'Weitere Bewertungen anzeigen';
+        if (!open) sec.scrollIntoView({behavior:'smooth', block:'start'});
+      });
+    })();
+  </script>
 
   <!-- Reveal on scroll + HERO rotation -->
   <script>
@@ -708,9 +957,9 @@
           });
         }, {rootMargin:'-5% 0px -10% 0px', threshold:0.1});
 
-        document.querySelectorAll('.svc, .band, .card').forEach(el => io.observe(el));
+        document.querySelectorAll('.svc, .band, .card, .reveal').forEach(el => io.observe(el));
       } else {
-        document.querySelectorAll('.svc, .band, .card').forEach(el=>{
+        document.querySelectorAll('.svc, .band, .card, .reveal').forEach(el=>{
           el.classList.add('reveal-in');
           el.style.opacity = 1;
           el.style.transform = 'none';
