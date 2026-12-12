@@ -3,12 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Garantie</title>
+  <title>Garantie – Artex-Trans Autoagentur</title>
+  <meta name="description" content="Garantiepakete für Ihr Fahrzeug bei Artex-Trans – Übersicht und Produktflyer.">
+  <meta name="theme-color" content="#13206f">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/logos/favicon-48.png">
+  <link rel="apple-touch-icon" href="assets/images/logos/apple-touch-icon.png">
 
-  <!-- Fonts -->
+  <!-- Schriften -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Gemeinsame Styles (Kopfzeile, Fußzeile, Grundlayout) -->
+  <link rel="stylesheet" href="assets/css/site.css?v=3">
+  <link rel="preload" as="image" href="assets/images/logos/logo-badge.jpg">
 
   <style>
     :root{
@@ -20,28 +28,19 @@
       --radius:22px;
       --shadow:0 10px 30px rgba(0,0,0,.08);
       --max:1100px;
-      --hdr-h:72px;
       --line:#e5e7eb;
       --soft:rgba(19,32,111,.06);
     }
 
     *{box-sizing:border-box}
-    html{scroll-padding-top:var(--hdr-h)}
     body{
       margin:0;
       font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
       color:var(--ink);
       background:var(--bg);
-      padding-top:var(--hdr-h);
     }
 
-    header.atx-header{
-      position:fixed !important;
-      top:0;left:0;right:0;
-      z-index:1000;
-    }
-
-    main{ padding:160px 0 60px; }
+    main{ padding:32px 0 20px; }
     .wrap{ max-width:var(--max); margin:0 auto; padding:0 16px; }
 
     .section-title{
@@ -158,10 +157,8 @@
 
     @media (max-width:900px){
       .care-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
-      main{ padding-top:120px; }
     }
     @media (max-width:640px){
-      main{ padding-top:70px; }
       .care-grid{ grid-template-columns:1fr; }
     }
   </style>
@@ -170,6 +167,7 @@
 <body>
   <!-- Header -->
   <div id="header"></div>
+  <script src="js/header.js"></script>
 
   <main>
     <div class="wrap">
@@ -244,20 +242,7 @@
 
   <!-- Footer -->
   <div id="footer"></div>
+  <script src="js/footer.js" defer></script>
 
-  <!-- Header/Footer Loader -->
-  <script>
-    (function () {
-      function loadScript(src, cb){
-        const s=document.createElement('script');
-        s.src=src; s.defer=true;
-        s.onload=()=>cb && cb(true);
-        s.onerror=()=>cb && cb(false);
-        document.head.appendChild(s);
-      }
-      loadScript('js/header.js', ok=>{ if(!ok) loadScript('assets/js/header.js'); });
-      loadScript('js/footer.js', ok=>{ if(!ok) loadScript('assets/js/footer.js'); });
-    })();
-  </script>
 </body>
 </html>

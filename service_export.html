@@ -4,11 +4,19 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Zulassungs- & Export-Service – Artex-Trans Autoagentur</title>
+  <meta name="description" content="Zulassungs-, Überführungs- und Export-Service der Artex-Trans Autoagentur in Bremen – mit Preisliste.">
+  <meta name="theme-color" content="#13206f">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/logos/favicon-48.png">
+  <link rel="apple-touch-icon" href="assets/images/logos/apple-touch-icon.png">
 
-  <!-- Fonts -->
+  <!-- Schriften -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Gemeinsame Styles (Kopfzeile, Fußzeile, Grundlayout) -->
+  <link rel="stylesheet" href="assets/css/site.css?v=3">
+  <link rel="preload" as="image" href="assets/images/logos/logo-badge.jpg">
 
   <style>
     :root{
@@ -20,27 +28,18 @@
       --radius:16px;
       --shadow:0 10px 30px rgba(0,0,0,.08);
       --max:1100px;
-      --hdr-h:72px;
       --line:#e6e8f1;
     }
 
     *{box-sizing:border-box}
-    html{scroll-padding-top:var(--hdr-h)}
     body{
       margin:0;
       font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
       color:var(--ink);
       background:var(--bg);
-      padding-top:var(--hdr-h);
     }
 
-    header.atx-header{
-      position:fixed !important;
-      top:0; left:0; right:0;
-      z-index:1000;
-    }
-
-    main{ padding:180px 0 60px; }
+    main{ padding:32px 0 20px; }
 
     .wrap{
       max-width:var(--max);
@@ -147,6 +146,7 @@
 
   <!-- Header mount -->
   <div id="header"></div>
+  <script src="js/header.js"></script>
 
   <main>
     <div class="wrap">
@@ -209,23 +209,7 @@
 
   <!-- Footer mount -->
   <div id="footer"></div>
-
-  <!-- Load header/footer dynamically -->
-  <script>
-    (function () {
-      function loadScript(src, cb){
-        var s=document.createElement('script');
-        s.src=src;
-        s.defer=true;
-        s.onload=function(){ cb && cb(true); };
-        s.onerror=function(){ cb && cb(false); };
-        document.head.appendChild(s);
-      }
-
-      loadScript('js/header.js', function(ok){ if(!ok){ loadScript('assets/js/header.js'); } });
-      loadScript('js/footer.js', function(ok){ if(!ok){ loadScript('assets/js/footer.js'); } });
-    })();
-  </script>
+  <script src="js/footer.js" defer></script>
 
 </body>
 </html>

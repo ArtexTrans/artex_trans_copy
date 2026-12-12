@@ -4,61 +4,38 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Unser Fahrzeugbestand – Artex-Trans</title>
+  <meta name="description" content="Aktueller Fahrzeugbestand der Artex-Trans Autoagentur in Bremen – neue Fahrzeuge auf Instagram und unsere komplette Auswahl auf mobile.de.">
+  <meta name="theme-color" content="#13206f">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/logos/favicon-48.png">
+  <link rel="apple-touch-icon" href="assets/images/logos/apple-touch-icon.png">
 
-  <!-- Fonts -->
+  <!-- Schriften -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
- 
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Gemeinsame Styles (Kopfzeile, Fußzeile, Grundlayout) -->
+  <link rel="stylesheet" href="assets/css/site.css?v=3">
+  <link rel="preload" as="image" href="assets/images/logos/logo-badge.jpg">
+
+  <!-- Instagram-/Bewertungs-Widgets (Elfsight) so früh wie möglich laden -->
+  <link rel="preconnect" href="https://elfsightcdn.com">
+  <link rel="preconnect" href="https://core.service.elfsight.com" crossorigin>
+  <script src="https://elfsightcdn.com/platform.js" async></script>
+
   <style>
     :root{
       --blue:#13206f;
       --ink:#0c1326;
       --bg:#f5f6fa;
       --card:#ffffff;
-      --hdr-h:72px;
       --max:1100px;
       --border:#e6e8f1;
     }
 
     *{box-sizing:border-box}
-    html,body{
-      margin:0;
-      padding:0;
-      color:var(--ink);
-      font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
-      background:#fff;
-    }
+    body{ color:var(--ink); background:var(--bg); }
     a{color:inherit;text-decoration:none}
-
-    /* Header kommt aus js/header.js */
-    header.atx-header{
-      position:fixed !important;
-      top:0; left:0; right:0;
-      z-index:1000;
-      border:0;
-    }
-    html{ scroll-padding-top: var(--hdr-h); }
-    body{ padding-top:var(--hdr-h); }
-
-    /* Optionaler Titleband-Style (falls wir später was brauchen) */
-    .titleband{
-      background:var(--blue);
-      color:#fff;
-      text-align:center;
-      padding:22px 12px 28px;
-      border:0;
-      margin-top:0;
-    }
-    .titleband h1{
-      margin:0;
-      font-family:"Bebas Neue",system-ui,sans-serif;
-      letter-spacing:.08em;
-      font-size:42px;
-      line-height:1;
-      text-transform:uppercase;
-    }
 
     /* Main layout */
     main{background:var(--bg);}
@@ -165,8 +142,8 @@
 </head>
 <body>
 
-  <!-- Header injected by js/header.js -->
   <div id="header"></div>
+  <script src="js/header.js"></script>
 
   <main>
     <div class="content">
@@ -183,9 +160,8 @@
               🚗 Fahrzeugauswahl
             </a>
           </div>
-          <div class="card-body">
-            <script src="https://elfsightcdn.com/platform.js" async></script>
-            <div class="elfsight-app-3d16e271-c773-4f68-9519-6ea40e46fae6" data-elfsight-app-lazy></div>
+          <div class="card-body widget-slot">
+            <div class="elfsight-app-3d16e271-c773-4f68-9519-6ea40e46fae6"></div>
           </div>
         </section>
 
@@ -194,9 +170,8 @@
           <div style="padding:14px 16px 0;">
             <h3>Kundenbewertungen</h3>
           </div>
-          <div class="card-body">
-            <script src="https://elfsightcdn.com/platform.js" async></script>
-            <div class="elfsight-app-20f1db99-e699-4af8-ba5d-e71b18660505" data-elfsight-app-lazy></div>
+          <div class="card-body widget-slot">
+            <div class="elfsight-app-20f1db99-e699-4af8-ba5d-e71b18660505"></div>
           </div>
         </aside>
 
@@ -205,26 +180,8 @@
     </div>
   </main>
 
-  <!-- Footer injected by js/footer.js -->
   <div id="footer"></div>
-
-  <!-- Components (shared) -->
-  <script src="js/header.js" defer></script>
   <script src="js/footer.js" defer></script>
 
-  <!-- Sync header height to body padding -->
-  <script>
-    (function syncHeaderOffset(){
-      function apply(){
-        const hdr = document.querySelector('header.atx-header');
-        if (!hdr) return;
-        const h = Math.round(hdr.getBoundingClientRect().height);
-        document.documentElement.style.setProperty('--hdr-h', h + 'px');
-        document.body.style.paddingTop = h + 'px';
-      }
-      window.addEventListener('load', apply);
-      window.addEventListener('resize', apply);
-    })();
-  </script>
 </body>
 </html>

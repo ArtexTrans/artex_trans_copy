@@ -1,19 +1,23 @@
 <!doctype html>
 <html lang="de">
 <head>
-  <!-- Favicon -->
-<link rel="icon" type="image/png" href="assets/images/logos/favicon3.png?v=3">
-<link rel="shortcut icon" type="image/png" href="assets/images/logos/favicon3.png?v=3">
-
-
-  <meta charset="utf-8" />
+<meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Artex-Trans Autoagentur – An- & Verkauf seit über einem Jahrzehnt</title>
+  <meta name="description" content="Artex-Trans Autoagentur in Bremen – An- und Verkauf von Gebrauchtwagen seit über einem Jahrzehnt. Inzahlungnahme, Zulassung, Export, Aufbereitung und Garantie.">
+  <meta name="theme-color" content="#13206f">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/images/logos/favicon-48.png">
+  <link rel="apple-touch-icon" href="assets/images/logos/apple-touch-icon.png">
 
-  <!-- Fonts -->
+  <!-- Schriften -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Gemeinsame Styles (Kopfzeile, Fußzeile, Grundlayout) -->
+  <link rel="stylesheet" href="assets/css/site.css?v=3">
+  <link rel="preload" as="image" href="assets/images/logos/logo-badge.jpg">
+  <link rel="preload" as="image" href="assets/images/Unser_Autohaus/banner.jpg" fetchpriority="high">
 
   <style>
     :root{
@@ -25,13 +29,11 @@
       --radius-lg:26px;
       --shadow:0 8px 30px rgba(0,0,0,.08);
       --max:1180px;
-      --hdr-h:72px;
       --reveal-dur:.6s;
       --reveal-ease:cubic-bezier(.22,.61,.36,1);
     }
 
     *{box-sizing:border-box}
-    html{scroll-padding-top:var(--hdr-h)}
     body{
       margin:0;
       font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
@@ -40,19 +42,13 @@
         radial-gradient(circle at top left, rgba(19,32,111,.16), transparent 55%),
         radial-gradient(circle at bottom right, rgba(19,32,111,.1), transparent 50%),
         var(--bg);
-      padding-top:0;
-    }
-
-    header.atx-header{
-      position:fixed !important;
-      top:0; left:0; right:0;
-      z-index:1000;
     }
 
     /* ---------- HERO ---------- */
     .hero{
       position:relative;
-      min-height:60vh;
+      min-height:clamp(520px,66vh,720px);
+      padding-top:var(--hdr-offset);
       display:grid;
       place-items:center;
       overflow:hidden;
@@ -84,17 +80,17 @@
       object-fit:cover;
       object-position:center;
       opacity:0;
-      transition:opacity .8s ease-in-out;
-      will-change:opacity, transform;
+      transition:opacity 1.2s ease-in-out, transform 7s ease-out;
+      transform:scale(1.06);
     }
-    .hero-stack img.is-visible{opacity:1;}
+    .hero-stack img.is-visible{opacity:1; transform:scale(1);}
 
     .hero-inner{
       position:relative;
       z-index:3;
       text-align:center;
       color:#fff;
-      padding:10 16px 34px; /* etwas mehr bottom-padding für mobile */
+      padding:12px 16px 84px;
       max-width:var(--max);
       opacity:0;
       transform:translateY(14px);
@@ -442,19 +438,7 @@
 
 @media (max-width: 640px){
 
-  /* Header kompakter */
-  .hdr-logo img {
-    height: 34px !important;
-  }
-  .hdr {
-    padding: 6px 12px !important;
-  }
-
-  /* Hero weiter unten starten */
-  .hero-inner {
-    padding-top: 70px !important;
-    padding-bottom: 60px !important;
-  }
+  .hero-inner{ padding-bottom:56px; }
 
   /* Allgemein etwas weniger Seiten-Padding */
   .section{
@@ -476,8 +460,6 @@
     padding: 18px 14px;
   }
 }
-
-
 
     @media (prefers-reduced-motion:reduce){
       .hero-inner,.hero p,.hero-chips,.hero-actions,.svc,.band,.card{
@@ -530,12 +512,13 @@
 
   <!-- Header mount -->
   <div id="header"></div>
+  <script src="js/header.js"></script>
 
   <!-- HERO with rotating images -->
   <header class="hero" id="hero">
     <div class="hero-stack" aria-hidden="true">
-      <img id="heroImgA" alt="">
-      <img id="heroImgB" alt="">
+      <img id="heroImgA" class="is-visible" src="assets/images/Unser_Autohaus/banner.jpg" alt="" fetchpriority="high" decoding="async">
+      <img id="heroImgB" alt="" decoding="async">
     </div>
 
     <div class="hero-inner">
@@ -615,8 +598,6 @@
   <a href="service_aufbereitung.html">Mehr erfahren</a>
 </article>
 
-
-
 <!-- 6: Garantie -->
 <article class="svc" data-i>
   <div class="icon">
@@ -651,8 +632,6 @@
     </div>
   </div>
 </section>
-
-
 
   <!-- VEHICLE BAND -->
   <section class="section">
@@ -705,22 +684,7 @@
 
   <!-- Footer mount -->
   <div id="footer"></div>
-
-  <!-- Smart loader -->
-  <script>
-    (function () {
-      function loadScript(src, cb){
-        var s=document.createElement('script');
-        s.src=src;
-        s.defer=true;
-        s.onload=function(){cb&&cb(true)};
-        s.onerror=function(){cb&&cb(false)};
-        document.head.appendChild(s);
-      }
-      loadScript('js/header.js',ok=>{if(!ok)loadScript('assets/js/header.js')});
-      loadScript('js/footer.js',ok=>{if(!ok)loadScript('assets/js/footer.js')});
-    })();
-  </script>
+  <script src="js/footer.js" defer></script>
 
   <!-- Reveal on scroll + HERO rotation -->
   <script>
@@ -771,20 +735,16 @@
         'toyota.jpeg'
       ].map(n => base + n);
 
-      // Preload
-      slides.forEach(src => { const im = new Image(); im.src = src; });
-
       let i = 0, showA = true;
 
-      const DURATION = 3000;
-      const FADE = 800;
-
-      function setImg(el, src){ el.src = src; }
-
-      setImg(A, slides[i]);
-      A.classList.add('is-visible');
+      const DURATION = 4500;
+      const FADE = 1200;
 
       if (reduce || slides.length < 2) return;
+
+      // Immer nur das nächste Bild vorladen (statt alle auf einmal)
+      function preload(idx){ const im = new Image(); im.src = slides[idx]; }
+      window.addEventListener('load', () => preload(1));
 
       function next(){
         const nextIndex = (i + 1) % slides.length;
@@ -799,9 +759,10 @@
           setTimeout(() => {
             showA = !showA;
             i = nextIndex;
+            preload((nextIndex + 1) % slides.length);
           }, FADE);
         };
-        tmp.src = slides[nextIndex] + '?v=' + nextIndex;
+        tmp.src = slides[nextIndex];
       }
 
       let timer = setInterval(next, DURATION);
@@ -821,7 +782,6 @@
   <textarea name="msg"></textarea>
   <input name="source" />
 </form>
-
 
 </body>
 </html>
