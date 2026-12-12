@@ -272,6 +272,7 @@
     f.referrerPolicy = "no-referrer-when-downgrade";
     f.allowFullscreen = true;
     box.innerHTML = "";
+    box.classList.add("is-live");
     box.appendChild(f);
   });
 })();
